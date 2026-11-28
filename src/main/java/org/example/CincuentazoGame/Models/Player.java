@@ -1,11 +1,16 @@
 package org.example.CincuentazoGame.Models;
 
-public class Player {
+import java.util.ArrayList;
+
+public class Player implements IGameLog {
     private String name;
     private boolean resultRound;
+    private Hand hand;
+
 
     public Player(String name){
         this.name = name;
+        this.hand = new Hand();
     }
 
     public void takeTurn(){}
@@ -13,5 +18,11 @@ public class Player {
     public boolean getResultRound(){
         return resultRound;
     }
+
+
+    public void addCard(Card card) {
+        hand.addCard(card);
+    }
+
 
 }

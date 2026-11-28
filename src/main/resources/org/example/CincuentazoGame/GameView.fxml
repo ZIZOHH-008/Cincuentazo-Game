@@ -117,7 +117,18 @@
                   <Font name="Noto Sans Adlam Regular" size="13.0" />
                </font>
             </TextField>
-            <Region prefHeight="53.0" prefWidth="428.0" />
+            <Region prefHeight="53.0" prefWidth="101.0" />
+            <Label prefHeight="28.0" prefWidth="199.0" style="-fx-font-family: Trebuchet MS; -fx-text-fill: #0d0d0d;" text="Remaining cards in deck:">
+               <font>
+                  <Font name="System Bold" size="15.0" />
+               </font>
+            </Label>
+            <TextField fx:id="numberCardsDeck" prefHeight="29.0" prefWidth="35.0" promptText="Spade 10" text="10 ">
+               <font>
+                  <Font name="Noto Sans Adlam Regular" size="13.0" />
+               </font>
+            </TextField>
+            <Region prefHeight="53.0" prefWidth="90.0" />
             <Button fx:id="exitButton" mnemonicParsing="false" prefHeight="31.0" prefWidth="65.0" style="-fx-border-radius: 20; -fx-background-radius: 20; -fx-border-color: #2F4F4F; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.20), 15, 0.2, 0, 4);;" text="Exit" textOverrun="LEADING_WORD_ELLIPSIS">
                <font>
                   <Font name="Noto Sans Bold" size="13.0" />
@@ -178,36 +189,36 @@
                       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                     </rowConstraints>
                      <children>
-                        <Button fx:id="image1Card" mnemonicParsing="false" prefHeight="57.0" prefWidth="94.0" style="-fx-background-color: transparent;                         -fx-border-color: transparent;                         -fx-background-insets: 0;                         -fx-border-insets: 0;                         -fx-padding: 0;                         -fx-effect: none;                          -fx-cursor: hand;" styleClass="card-button" stylesheets="@../styles/styles.css">
+                        <Button fx:id="button1Card" mnemonicParsing="false" prefHeight="57.0" prefWidth="94.0" style="-fx-background-color: transparent;                         -fx-border-color: transparent;                         -fx-background-insets: 0;                         -fx-border-insets: 0;                         -fx-padding: 0;                         -fx-effect: none;                          -fx-cursor: hand;" styleClass="card-button" stylesheets="@../styles/styles.css">
                            <graphic>
-                              <ImageView fitHeight="146.0" fitWidth="119.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fx:id="image1Card" fitHeight="146.0" fitWidth="119.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../../images/Card10Treboles.png" />
                                  </image>
                               </ImageView>
                            </graphic>
                         </Button>
-                        <Button fx:id="image2Card" mnemonicParsing="false" prefHeight="57.0" prefWidth="94.0" style="-fx-background-color: transparent;                         -fx-border-color: transparent;                         -fx-background-insets: 0;                         -fx-border-insets: 0;                         -fx-padding: 0;                         -fx-effect: none;                          -fx-cursor: hand;" styleClass="card-button" stylesheets="@../styles/styles.css" GridPane.columnIndex="3">
+                        <Button fx:id="button4Card" mnemonicParsing="false" prefHeight="57.0" prefWidth="94.0" style="-fx-background-color: transparent;                         -fx-border-color: transparent;                         -fx-background-insets: 0;                         -fx-border-insets: 0;                         -fx-padding: 0;                         -fx-effect: none;                          -fx-cursor: hand;" styleClass="card-button" stylesheets="@../styles/styles.css" GridPane.columnIndex="3">
                            <graphic>
-                              <ImageView fitHeight="146.0" fitWidth="119.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fx:id="image4Card" fitHeight="146.0" fitWidth="119.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../../images/Card10Treboles.png" />
                                  </image>
                               </ImageView>
                            </graphic>
                         </Button>
-                        <Button fx:id="image3Card" mnemonicParsing="false" prefHeight="57.0" prefWidth="94.0" style="-fx-background-color: transparent;                         -fx-border-color: transparent;                         -fx-background-insets: 0;                         -fx-border-insets: 0;                         -fx-padding: 0;                         -fx-effect: none;                          -fx-cursor: hand;" styleClass="card-button" stylesheets="@../styles/styles.css" GridPane.columnIndex="1">
+                        <Button fx:id="button2Card" mnemonicParsing="false" prefHeight="57.0" prefWidth="94.0" style="-fx-background-color: transparent;                         -fx-border-color: transparent;                         -fx-background-insets: 0;                         -fx-border-insets: 0;                         -fx-padding: 0;                         -fx-effect: none;                          -fx-cursor: hand;" styleClass="card-button" stylesheets="@../styles/styles.css" GridPane.columnIndex="1">
                            <graphic>
-                              <ImageView fitHeight="146.0" fitWidth="119.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fx:id="image2Card" fitHeight="146.0" fitWidth="119.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../../images/Card10Treboles.png" />
                                  </image>
                               </ImageView>
                            </graphic>
                         </Button>
-                        <Button fx:id="image4Card" mnemonicParsing="false" prefHeight="57.0" prefWidth="94.0" style="-fx-background-color: transparent;                         -fx-border-color: transparent;                         -fx-background-insets: 0;                         -fx-border-insets: 0;                         -fx-padding: 0;                         -fx-effect: none;                          -fx-cursor: hand;" styleClass="card-button" stylesheets="@../styles/styles.css" GridPane.columnIndex="2">
+                        <Button fx:id="button3Card" mnemonicParsing="false" prefHeight="57.0" prefWidth="94.0" style="-fx-background-color: transparent;                         -fx-border-color: transparent;                         -fx-background-insets: 0;                         -fx-border-insets: 0;                         -fx-padding: 0;                         -fx-effect: none;                          -fx-cursor: hand;" styleClass="card-button" stylesheets="@../styles/styles.css" GridPane.columnIndex="2">
                            <graphic>
-                              <ImageView fitHeight="146.0" fitWidth="119.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fx:id="image3Card" fitHeight="146.0" fitWidth="119.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../../images/Card10Treboles.png" />
                                  </image>

@@ -1,30 +1,28 @@
 ## Por el momento
-1. Programar WelcomeView (HU-1)
-2. Preparación (HU-2)
-
-- En modo build, escribir init/ para que el agente entienda el proyecto
-- Usar "plan" para planear bien antes de usar simplemente build
+1. Preparación (HU-2)
 
 
-<br>
+### En FXML
+- Mostrar la baraja (2 del HU-2)
+- En la barra izquierda, mostrar las cartas boca abajo de las máquinas (1 y 4 del HU-2)
+- Descargar imagenes cartas para asignar (todo HU-2)
 
-
-### HU-1 Inicio
-- El jugador humano podrá seleccionar si desea jugar con 1, 2 o 3 jugadores máquina.
-- El jugador humano podrá iniciar el juego.
+- Arreglar lo del Style.css (no lo reconoce)
 
 
 <br>
+
 
 
 ### HU-2 - Preparación
-- El jugador humano y los jugadores máquina reciben 4 cartas cada uno.
-- Una carta se coloca boca arriba en la mesa como carta inicial.
-- El resto de las cartas quedan en el mazo boca abajo.
-- El juego muestra la mano inicial de cada jugador y la carta en la mesa.
-- Las cartas del jugador humano se muestran boca arriba.
-- Las cartas de los jugadores maquina se muestran boca abajo.
-- El mazo restante está disponible para que los jugadores tomen cartas.
+- ~~El mazo restante está disponible para que los jugadores tomen cartas - Crear mazo~~
+- ~~El jugador humano y los jugadores máquina reciben 4 cartas cada uno - Repartir cartas~~
+- ~~Una carta se coloca boca arriba en la mesa como carta inicial - Carta inicial~~
+1. El juego muestra la mano inicial de cada jugador y la carta en la mesa.
+2. El resto de las cartas quedan en el mazo boca abajo.
+3. ~~Las cartas del jugador humano se muestran boca arriba.~~
+4. Las cartas de los jugadores maquina se muestran boca abajo.
+
 
 
 <br>
@@ -68,14 +66,25 @@
 <br>
 
 
+
 ### Transversales
 - Excepciones marcadas, no marcadas y propias (usar finally, cerrar conexiones)
     - Advertencia de que ya no hay más cartas en el mazo - Posible caso de uso
 - Implementar dos hilos
+- Mínimo un patrón de diseño (**Singlenton, Facade** --- Strategy, Adapter, Builder)
 
 - Interfaz intuitiva con aspectos básicos de UX y UI.
 - MVC
 - Javadoc
+
+
+
+<br>
+
+
+### HU-1 Inicio
+- ~~El jugador humano podrá seleccionar si desea jugar con 1, 2 o 3 jugadores máquina.~~
+- ~~El jugador humano podrá iniciar el juego.~~
 
 
 <br>

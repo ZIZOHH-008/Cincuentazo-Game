@@ -14,12 +14,12 @@ public class Hand {
     }
 
 
-    public void addCard(Card letter) {
+    public void addCard(Card card) {
         if (Cards.size() < maxSize) {
-            Cards.add(letter);
+            Cards.add(card);
         }
         else{
-            System.out.println("Error - No puede tomar cartas");
+            System.out.println("Error - Can not take cards");
         }
     }
 

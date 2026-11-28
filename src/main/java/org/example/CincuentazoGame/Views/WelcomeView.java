@@ -22,13 +22,3 @@ public class WelcomeView extends Application {
     }
 }
 
-
-/*
-Solo pueda iniciar si seleccionó jugadores
-como crear los jugadores
-dar alerta de cuantos jugadores seleccionó
-imprimir como log los jugadores seleccionados
-alerta al iniciar juego
-
-
-* */

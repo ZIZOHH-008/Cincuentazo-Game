@@ -3,7 +3,7 @@ package org.example.CincuentazoGame.Models;
 import java.util.ArrayList;
 import java.util.Collections;
 
-public class Deck {
+public class Deck implements IGameLog {
     private ArrayList<Card> Cards;
 
 
@@ -27,6 +27,7 @@ public class Deck {
             }
         }
         Shuffle();
+        logEvent("Deck created");
     };
 
 
