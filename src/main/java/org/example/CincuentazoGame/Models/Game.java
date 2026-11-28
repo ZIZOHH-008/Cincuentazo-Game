@@ -44,6 +44,11 @@ public class Game implements IGameLog{
         return tableCard;
     }
 
+    public Player getHumanPlayer() {
+        return players.get(0); //Always the first player in the vector
+    }
+
+
 
     public void detWinner(){}
 

@@ -4,86 +4,361 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.effect.Light.Distant?>
-<?import javafx.scene.effect.Lighting?>
-<?import javafx.scene.effect.Shadow?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.RowConstraints?>
-<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="670.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.CincuentazoGame.Controllers.GameController">
-   <top>
-      <HBox alignment="CENTER_LEFT" prefHeight="84.0" prefWidth="1000.0" style="-fx-background-color: linear-gradient(to bottom right, #D8C29A, #B79B6B);" BorderPane.alignment="CENTER">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="689.0" prefWidth="1060.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.CincuentazoGame.Controllers.GameController">
+   <children>
+      <ImageView fitHeight="689.0" fitWidth="1114.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../images/background1.jpeg" />
+         </image>
+      </ImageView>
+      <Button fx:id="helpButtom" layoutX="875.0" layoutY="51.0" mnemonicParsing="false" prefHeight="33.0" prefWidth="35.0" style="-fx-border-radius: 20; -fx-background-radius: 20; -fx-border-color: #2F4F4F; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.20), 15, 0.2, 0, 4);;" text="?" textOverrun="LEADING_WORD_ELLIPSIS">
+         <font>
+            <Font name="Noto Sans Bold" size="15.0" />
+         </font>
+      </Button>
+      <VBox alignment="TOP_CENTER" layoutX="295.0" layoutY="211.0" prefHeight="396.0" prefWidth="518.0">
          <children>
-            <Region prefHeight="144.0" prefWidth="22.0" />
-            <ImageView fitHeight="97.0" fitWidth="113.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@../../images/Cards.png" />
-               </image>
-               <HBox.margin>
-                  <Insets />
-               </HBox.margin>
-            </ImageView>
-            <Region prefHeight="144.0" prefWidth="13.0" />
-            <Label prefHeight="50.0" prefWidth="278.0" style="-fx-font-family: Trebuchet MS; -fx-font-size: 44px; -fx-font-weight: 900; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.45), 12, 0.3, 0, 6); -fx-text-fill: #0d0d0d;" text="Cincuentazo" textFill="WHITE">
+            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+               <children>
+                  <Button fx:id="buttonDeck" mnemonicParsing="false" prefHeight="57.0" prefWidth="94.0" style="-fx-background-color: transparent;                         -fx-border-color: transparent;                         -fx-background-insets: 0;                         -fx-border-insets: 0;                         -fx-padding: 0;                         -fx-effect: none;                          -fx-cursor: hand;" styleClass="card-button" stylesheets="@../styles/styles.css">
+                     <graphic>
+                        <ImageView fx:id="imageDeck" fitHeight="151.0" fitWidth="169.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../images/cards/card%20back%20blue.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                  </Button>
+                  <Region prefHeight="153.0" prefWidth="25.0" />
+                  <VBox alignment="CENTER" prefHeight="128.0" prefWidth="179.0">
+                     <children>
+                        <ImageView fitHeight="106.0" fitWidth="162.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../images/Cards.png" />
+                           </image>
+                        </ImageView>
+                        <HBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="12.0" prefWidth="179.0">
+                           <children>
+                              <Label maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="40.0" prefWidth="133.0" text="Table's sum: " textFill="WHITE">
+                                 <font>
+                                    <Font name="Noto Sans Adlam Bold" size="19.0" />
+                                 </font>
+                                 <HBox.margin>
+                                    <Insets top="20.0" />
+                                 </HBox.margin>
+                              </Label>
+                              <Label fx:id="labelSum" text="30" textFill="WHITE">
+                                 <font>
+                                    <Font name="Noto Sans Adlam Bold" size="19.0" />
+                                 </font>
+                                 <HBox.margin>
+                                    <Insets top="20.0" />
+                                 </HBox.margin>
+                              </Label>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  <Region prefHeight="157.0" prefWidth="8.0" />
+                  <ImageView fx:id="imageLastCard" fitHeight="154.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../images/Card10Treboles.png" />
+                     </image>
+                  </ImageView>
+               </children>
+            </HBox>
+            <Region prefHeight="48.0" prefWidth="518.0" />
+            <Label prefHeight="31.0" prefWidth="492.0" text="Your hand:" textFill="#fcfcfc">
                <font>
-                  <Font name="Noto Sans Manichaean Regular" size="51.0" />
+                  <Font name="Noto Sans Adlam Bold" size="18.0" />
                </font>
-               <effect>
-                  <Lighting>
-                     <bumpInput>
-                        <Shadow />
-                     </bumpInput>
-                     <light>
-                        <Light.Distant />
-                     </light>
-                  </Lighting>
-               </effect>
+               <VBox.margin>
+                  <Insets bottom="5.0" />
+               </VBox.margin>
             </Label>
-            <Line endX="-100.0" endY="110.0" startX="-100.0" startY="52.5" stroke="WHITE" strokeWidth="3.0">
-               <HBox.margin>
-                  <Insets left="40.0" right="50.0" />
-               </HBox.margin>
-            </Line>
-            <Label prefHeight="23.0" prefWidth="342.0" style="-fx-font-family: Trebuchet MS; -fx-font-size: 20; -fx-font-weight: 900; -fx-text-fill: #0d0d0d;" text="¡Be the last one left in the game!" textFill="WHITE">
+            <GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="126.0" prefWidth="461.0">
+               <columnConstraints>
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+               </columnConstraints>
+               <rowConstraints>
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+               </rowConstraints>
+               <children>
+                  <Button fx:id="button1Card" mnemonicParsing="false" prefHeight="57.0" prefWidth="94.0" style="-fx-background-color: transparent;                         -fx-border-color: transparent;                         -fx-background-insets: 0;                         -fx-border-insets: 0;                         -fx-padding: 0;                         -fx-effect: none;                          -fx-cursor: hand;" styleClass="card-button" stylesheets="@../styles/styles.css">
+                     <graphic>
+                        <ImageView fx:id="image1Card" fitHeight="102.0" fitWidth="107.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../images/Card10Treboles.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                  </Button>
+                  <Button fx:id="button3Card" mnemonicParsing="false" prefHeight="57.0" prefWidth="94.0" style="-fx-background-color: transparent;                         -fx-border-color: transparent;                         -fx-background-insets: 0;                         -fx-border-insets: 0;                         -fx-padding: 0;                         -fx-effect: none;                          -fx-cursor: hand;" styleClass="card-button" stylesheets="@../styles/styles.css" GridPane.columnIndex="2">
+                     <graphic>
+                        <ImageView fx:id="image3Card" fitHeight="102.0" fitWidth="107.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../images/Card10Treboles.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                  </Button>
+                  <Button fx:id="button2Card" mnemonicParsing="false" prefHeight="57.0" prefWidth="94.0" style="-fx-background-color: transparent;                         -fx-border-color: transparent;                         -fx-background-insets: 0;                         -fx-border-insets: 0;                         -fx-padding: 0;                         -fx-effect: none;                          -fx-cursor: hand;" styleClass="card-button" stylesheets="@../styles/styles.css" GridPane.columnIndex="1">
+                     <graphic>
+                        <ImageView fx:id="image2Card" fitHeight="102.0" fitWidth="107.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../images/Card10Treboles.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                  </Button>
+                  <Button fx:id="button4Card" mnemonicParsing="false" prefHeight="57.0" prefWidth="94.0" style="-fx-background-color: transparent;                         -fx-border-color: transparent;                         -fx-background-insets: 0;                         -fx-border-insets: 0;                         -fx-padding: 0;                         -fx-effect: none;                          -fx-cursor: hand;" styleClass="card-button" stylesheets="@../styles/styles.css" GridPane.columnIndex="3">
+                     <graphic>
+                        <ImageView fx:id="image4Card" fitHeight="102.0" fitWidth="107.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../images/Card10Treboles.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                  </Button>
+               </children>
+            </GridPane>
+            <Region prefHeight="19.0" prefWidth="518.0" />
+            <HBox alignment="TOP_CENTER" prefHeight="54.0" prefWidth="802.0">
+               <children>
+                  <Button fx:id="playCardButton" mnemonicParsing="false" prefHeight="24.0" prefWidth="128.0" style="-fx-border-radius: 20; -fx-background-radius: 20; -fx-border-color: #2F4F4F; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.20), 15, 0.2, 0, 4);;" text="🃏 Play Card" textOverrun="LEADING_WORD_ELLIPSIS">
+                     <font>
+                        <Font name="Noto Sans Bold" size="14.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets />
+                     </HBox.margin>
+                  </Button>
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+      <HBox alignment="CENTER_LEFT" layoutX="58.0" layoutY="614.0" prefHeight="52.0" prefWidth="946.0" style="-fx-background-color: transparent;">
+         <children>
+            <Label prefHeight="28.0" prefWidth="179.0" style="-fx-font-family: Trebuchet MS;" text="Selected card number:" textFill="WHITE">
                <font>
-                  <Font name="Noto Sans Manichaean Regular" size="51.0" />
+                  <Font name="System Bold" size="15.0" />
                </font>
-               <effect>
-                  <Lighting>
-                     <bumpInput>
-                        <Shadow />
-                     </bumpInput>
-                     <light>
-                        <Light.Distant />
-                     </light>
-                  </Lighting>
-               </effect>
             </Label>
-            <Region prefHeight="144.0" prefWidth="33.0" />
-            <Region prefHeight="97.0" prefWidth="26.0" />
-            <Button fx:id="helpButtom" mnemonicParsing="false" prefHeight="48.0" prefWidth="47.0" style="-fx-border-radius: 20; -fx-background-radius: 20; -fx-border-color: #2F4F4F; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.20), 15, 0.2, 0, 4);;" text="?" textOverrun="LEADING_WORD_ELLIPSIS">
+            <TextField fx:id="selectedCardField" prefHeight="29.0" prefWidth="37.0" promptText="Spade 10" text="10 ">
                <font>
-                  <Font name="Noto Sans Bold" size="23.0" />
+                  <Font name="Noto Sans Adlam Regular" size="13.0" />
                </font>
-            </Button>
+            </TextField>
+            <Region prefHeight="52.0" prefWidth="479.0" />
+            <Label prefHeight="28.0" prefWidth="199.0" style="-fx-font-family: Trebuchet MS;" text="Remaining cards in deck:" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="15.0" />
+               </font>
+            </Label>
+            <TextField fx:id="numberCardsDeck" prefHeight="29.0" prefWidth="32.0" promptText="Spade 10" text="10 ">
+               <font>
+                  <Font name="Noto Sans Adlam Regular" size="13.0" />
+               </font>
+            </TextField>
          </children>
       </HBox>
-   </top>
-   <bottom>
-      <HBox alignment="CENTER_LEFT" prefHeight="53.0" prefWidth="1000.0" style="-fx-background-color: linear-gradient(to bottom right, #D8C29A, #B79B6B);" BorderPane.alignment="CENTER">
+      <VBox layoutX="39.0" layoutY="294.0" prefHeight="98.0" prefWidth="129.0">
+         <children>
+            <HBox fx:id="boxBot1Status" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="52.0" prefWidth="109.0">
+               <children>
+                  <ImageView fitHeight="42.0" fitWidth="43.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../images/Bot.png" />
+                     </image>
+                     <HBox.margin>
+                        <Insets left="12.0" top="2.0" />
+                     </HBox.margin>
+                  </ImageView>
+                  <Label prefHeight="52.0" prefWidth="41.0" text="Bot 1" textFill="WHITE">
+                     <font>
+                        <Font name="Noto Sans Adlam Bold" size="14.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets left="7.0" />
+                     </HBox.margin>
+                  </Label>
+               </children>
+            </HBox>
+            <GridPane alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="38.0" prefWidth="122.0">
+              <columnConstraints>
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+              </columnConstraints>
+              <rowConstraints>
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+              </rowConstraints>
+               <children>
+                  <ImageView fitHeight="37.0" fitWidth="25.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1">
+                     <image>
+                        <Image url="@../../images/cards/card%20back%20blue.png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fitHeight="37.0" fitWidth="25.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../images/cards/card%20back%20blue.png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fitHeight="37.0" fitWidth="25.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2">
+                     <image>
+                        <Image url="@../../images/cards/card%20back%20blue.png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fx:id="cardBot1" fitHeight="35.0" fitWidth="44.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3">
+                     <image>
+                        <Image url="@../../images/cards/card%20back%20blue.png" />
+                     </image>
+                  </ImageView>
+               </children>
+               <VBox.margin>
+                  <Insets left="6.0" />
+               </VBox.margin>
+            </GridPane>
+         </children>
+      </VBox>
+      <Button fx:id="exitButton" layoutX="927.0" layoutY="52.0" mnemonicParsing="false" prefHeight="31.0" prefWidth="65.0" style="-fx-border-radius: 20; -fx-background-radius: 20; -fx-border-color: #2F4F4F; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.20), 15, 0.2, 0, 4);;" text="Exit" textOverrun="LEADING_WORD_ELLIPSIS">
+         <font>
+            <Font name="Noto Sans Bold" size="13.0" />
+         </font>
+      </Button>
+      <VBox layoutX="493.0" layoutY="25.0" prefHeight="98.0" prefWidth="121.0">
+         <children>
+            <HBox fx:id="boxBot1Status1" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="52.0" prefWidth="109.0">
+               <children>
+                  <ImageView fitHeight="42.0" fitWidth="43.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../images/Bot.png" />
+                     </image>
+                     <HBox.margin>
+                        <Insets left="12.0" top="2.0" />
+                     </HBox.margin>
+                  </ImageView>
+                  <Label prefHeight="52.0" prefWidth="58.0" text="Bot 1" textFill="WHITE">
+                     <font>
+                        <Font name="Noto Sans Adlam Bold" size="14.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets left="7.0" />
+                     </HBox.margin>
+                  </Label>
+               </children>
+            </HBox>
+            <GridPane alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="38.0" prefWidth="122.0">
+               <columnConstraints>
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+               </columnConstraints>
+               <rowConstraints>
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+               </rowConstraints>
+               <children>
+                  <ImageView fitHeight="37.0" fitWidth="25.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1">
+                     <image>
+                        <Image url="@../../images/cards/card%20back%20blue.png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fitHeight="37.0" fitWidth="25.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../images/cards/card%20back%20blue.png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fitHeight="37.0" fitWidth="25.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2">
+                     <image>
+                        <Image url="@../../images/cards/card%20back%20blue.png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fx:id="cardBot2" fitHeight="35.0" fitWidth="44.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3">
+                     <image>
+                        <Image url="@../../images/cards/card%20back%20blue.png" />
+                     </image>
+                  </ImageView>
+               </children>
+            </GridPane>
+         </children>
+      </VBox>
+      <VBox layoutX="910.0" layoutY="296.0" prefHeight="98.0" prefWidth="121.0">
+         <children>
+            <HBox fx:id="boxBot1Status2" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="52.0" prefWidth="109.0">
+               <children>
+                  <ImageView fitHeight="42.0" fitWidth="43.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../images/Bot.png" />
+                     </image>
+                     <HBox.margin>
+                        <Insets left="12.0" top="2.0" />
+                     </HBox.margin>
+                  </ImageView>
+                  <Label prefHeight="52.0" prefWidth="38.0" text="Bot 1" textFill="WHITE">
+                     <font>
+                        <Font name="Noto Sans Adlam Bold" size="14.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets left="7.0" />
+                     </HBox.margin>
+                  </Label>
+               </children>
+            </HBox>
+            <GridPane alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="38.0" prefWidth="117.0">
+               <columnConstraints>
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+               </columnConstraints>
+               <rowConstraints>
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+               </rowConstraints>
+               <children>
+                  <ImageView fitHeight="37.0" fitWidth="25.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1">
+                     <image>
+                        <Image url="@../../images/cards/card%20back%20blue.png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fitHeight="37.0" fitWidth="25.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../images/cards/card%20back%20blue.png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fitHeight="37.0" fitWidth="25.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2">
+                     <image>
+                        <Image url="@../../images/cards/card%20back%20blue.png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fx:id="cardBot3" fitHeight="35.0" fitWidth="44.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3">
+                     <image>
+                        <Image url="@../../images/cards/card%20back%20blue.png" />
+                     </image>
+                  </ImageView>
+               </children>
+            </GridPane>
+         </children>
+      </VBox>
+      <HBox alignment="CENTER_LEFT" layoutX="32.0" layoutY="31.0" prefHeight="63.0" prefWidth="221.0" style="-fx-background-color: transparent;">
          <children>
             <Region prefHeight="61.0" prefWidth="21.0" />
-            <Label prefHeight="36.0" prefWidth="38.0" text="⏱️">
+            <Label prefHeight="36.0" prefWidth="38.0" text="⏱️" textFill="WHITE">
                <font>
                   <Font size="49.0" />
                </font>
@@ -91,7 +366,7 @@
                   <Insets bottom="-20.0" right="10.0" top="-20.0" />
                </padding>
             </Label>
-            <Label prefHeight="28.0" prefWidth="79.0" style="-fx-font-family: Trebuchet MS; -fx-text-fill: #0d0d0d;" text="Turn of:">
+            <Label prefHeight="28.0" prefWidth="79.0" style="-fx-font-family: Trebuchet MS;" text="Turn of:" textFill="WHITE">
                <font>
                   <Font name="System Bold" size="19.0" />
                </font>
@@ -99,320 +374,13 @@
                   <Insets right="7.0" />
                </HBox.margin>
             </Label>
-            <Label fx:id="labelTurn" text="You">
+            <Label fx:id="labelTurn" text="You" textFill="WHITE">
                <font>
                   <Font size="19.0" />
                </font>
             </Label>
             <Region prefHeight="61.0" prefWidth="21.0" />
-            <Line endX="-100.0" endY="72.0" startX="-100.0" startY="100.0" stroke="WHITE" strokeWidth="3.0" />
-            <Region prefHeight="53.0" prefWidth="29.0" />
-            <Label prefHeight="28.0" prefWidth="198.0" style="-fx-font-family: Trebuchet MS; -fx-text-fill: #0d0d0d;" text="Card's number Selected:">
-               <font>
-                  <Font name="System Bold" size="15.0" />
-               </font>
-            </Label>
-            <TextField fx:id="selectedCardField" prefHeight="29.0" prefWidth="35.0" promptText="Spade 10" text="10 ">
-               <font>
-                  <Font name="Noto Sans Adlam Regular" size="13.0" />
-               </font>
-            </TextField>
-            <Region prefHeight="53.0" prefWidth="101.0" />
-            <Label prefHeight="28.0" prefWidth="199.0" style="-fx-font-family: Trebuchet MS; -fx-text-fill: #0d0d0d;" text="Remaining cards in deck:">
-               <font>
-                  <Font name="System Bold" size="15.0" />
-               </font>
-            </Label>
-            <TextField fx:id="numberCardsDeck" prefHeight="29.0" prefWidth="35.0" promptText="Spade 10" text="10 ">
-               <font>
-                  <Font name="Noto Sans Adlam Regular" size="13.0" />
-               </font>
-            </TextField>
-            <Region prefHeight="53.0" prefWidth="90.0" />
-            <Button fx:id="exitButton" mnemonicParsing="false" prefHeight="31.0" prefWidth="65.0" style="-fx-border-radius: 20; -fx-background-radius: 20; -fx-border-color: #2F4F4F; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.20), 15, 0.2, 0, 4);;" text="Exit" textOverrun="LEADING_WORD_ELLIPSIS">
-               <font>
-                  <Font name="Noto Sans Bold" size="13.0" />
-               </font>
-            </Button>
          </children>
       </HBox>
-   </bottom>
-   <center>
-      <StackPane prefHeight="150.0" prefWidth="200.0" BorderPane.alignment="CENTER">
-         <children>
-            <ImageView fitHeight="521.0" fitWidth="912.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@../../images/background1.jpeg" />
-               </image>
-            </ImageView>
-            <VBox alignment="TOP_CENTER" prefHeight="526.0" prefWidth="809.0">
-               <children>
-                  <HBox alignment="CENTER" prefHeight="88.0" prefWidth="839.0">
-                     <children>
-                        <Label text="Table's sum: " textFill="WHITE">
-                           <font>
-                              <Font name="Noto Sans Adlam Bold" size="19.0" />
-                           </font>
-                           <HBox.margin>
-                              <Insets top="20.0" />
-                           </HBox.margin>
-                        </Label>
-                        <Label text="30" textFill="WHITE">
-                           <font>
-                              <Font name="Noto Sans Adlam Bold" size="19.0" />
-                           </font>
-                           <HBox.margin>
-                              <Insets top="20.0" />
-                           </HBox.margin>
-                        </Label>
-                     </children></HBox>
-                  <ImageView fx:id="imageLastCard" fitHeight="154.0" fitWidth="176.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../images/Card10Treboles.png" />
-                     </image>
-                  </ImageView>
-                  <Label prefHeight="31.0" prefWidth="565.0" text="Your hand:" textFill="#fcfcfc">
-                     <font>
-                        <Font name="Noto Sans Adlam Bold" size="18.0" />
-                     </font>
-                     <VBox.margin>
-                        <Insets bottom="5.0" top="20.0" />
-                     </VBox.margin></Label>
-                  <GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="126.0" prefWidth="604.0">
-                    <columnConstraints>
-                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                    </columnConstraints>
-                    <rowConstraints>
-                      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                    </rowConstraints>
-                     <children>
-                        <Button fx:id="button1Card" mnemonicParsing="false" prefHeight="57.0" prefWidth="94.0" style="-fx-background-color: transparent;                         -fx-border-color: transparent;                         -fx-background-insets: 0;                         -fx-border-insets: 0;                         -fx-padding: 0;                         -fx-effect: none;                          -fx-cursor: hand;" styleClass="card-button" stylesheets="@../styles/styles.css">
-                           <graphic>
-                              <ImageView fx:id="image1Card" fitHeight="146.0" fitWidth="119.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../../images/Card10Treboles.png" />
-                                 </image>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Button fx:id="button4Card" mnemonicParsing="false" prefHeight="57.0" prefWidth="94.0" style="-fx-background-color: transparent;                         -fx-border-color: transparent;                         -fx-background-insets: 0;                         -fx-border-insets: 0;                         -fx-padding: 0;                         -fx-effect: none;                          -fx-cursor: hand;" styleClass="card-button" stylesheets="@../styles/styles.css" GridPane.columnIndex="3">
-                           <graphic>
-                              <ImageView fx:id="image4Card" fitHeight="146.0" fitWidth="119.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../../images/Card10Treboles.png" />
-                                 </image>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Button fx:id="button2Card" mnemonicParsing="false" prefHeight="57.0" prefWidth="94.0" style="-fx-background-color: transparent;                         -fx-border-color: transparent;                         -fx-background-insets: 0;                         -fx-border-insets: 0;                         -fx-padding: 0;                         -fx-effect: none;                          -fx-cursor: hand;" styleClass="card-button" stylesheets="@../styles/styles.css" GridPane.columnIndex="1">
-                           <graphic>
-                              <ImageView fx:id="image2Card" fitHeight="146.0" fitWidth="119.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../../images/Card10Treboles.png" />
-                                 </image>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Button fx:id="button3Card" mnemonicParsing="false" prefHeight="57.0" prefWidth="94.0" style="-fx-background-color: transparent;                         -fx-border-color: transparent;                         -fx-background-insets: 0;                         -fx-border-insets: 0;                         -fx-padding: 0;                         -fx-effect: none;                          -fx-cursor: hand;" styleClass="card-button" stylesheets="@../styles/styles.css" GridPane.columnIndex="2">
-                           <graphic>
-                              <ImageView fx:id="image3Card" fitHeight="146.0" fitWidth="119.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../../images/Card10Treboles.png" />
-                                 </image>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                     </children>
-                  </GridPane>
-                  <Region prefHeight="22.0" prefWidth="802.0" />
-                  <HBox alignment="TOP_CENTER" prefHeight="54.0" prefWidth="802.0">
-                     <children>
-                        <Button fx:id="playCardButton" mnemonicParsing="false" prefHeight="40.0" prefWidth="154.0" style="-fx-border-radius: 20; -fx-background-radius: 20; -fx-border-color: #2F4F4F; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.20), 15, 0.2, 0, 4);;" text="🃏 Play Card" textOverrun="LEADING_WORD_ELLIPSIS">
-                           <font>
-                              <Font name="Noto Sans Bold" size="17.0" />
-                           </font>
-                        </Button>
-                        <Region prefHeight="54.0" prefWidth="45.0" />
-                        <Button fx:id="hitmeButton" mnemonicParsing="false" prefHeight="40.0" prefWidth="120.0" style="-fx-border-radius: 20; -fx-background-radius: 20; -fx-border-color: #2F4F4F; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.20), 15, 0.2, 0, 4);;" text="Hit me" textOverrun="LEADING_WORD_ELLIPSIS">
-                           <font>
-                              <Font name="Noto Sans Bold" size="17.0" />
-                           </font>
-                        </Button>
-                     </children>
-                  </HBox>
-               </children>
-            </VBox>
-         </children>
-      </StackPane>
-   </center>
-   <left>
-      <VBox prefHeight="520.0" prefWidth="200.0" BorderPane.alignment="CENTER">
-         <children>
-            <Region prefHeight="30.0" prefWidth="182.0" />
-            <HBox prefHeight="41.0" prefWidth="182.0">
-               <children>
-                  <ImageView fitHeight="37.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../images/4Players.png" />
-                     </image>
-                     <HBox.margin>
-                        <Insets left="14.0" />
-                     </HBox.margin>
-                  </ImageView>
-                  <Label prefHeight="21.0" prefWidth="82.0" text="Players">
-                     <font>
-                        <Font name="Noto Sans Adlam Bold" size="15.0" />
-                     </font>
-                     <HBox.margin>
-                        <Insets left="15.0" top="6.0" />
-                     </HBox.margin>
-                  </Label>
-               </children>
-               <VBox.margin>
-                  <Insets bottom="20.0" />
-               </VBox.margin>
-            </HBox>
-            <HBox fx:id="boxPlayerStatus" prefHeight="46.0" prefWidth="177.0">
-               <children>
-                  <ImageView fitHeight="41.0" fitWidth="41.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../images/11player.png" />
-                     </image>
-                     <HBox.margin>
-                        <Insets left="10.0" top="2.0" />
-                     </HBox.margin>
-                  </ImageView>
-                  <VBox prefHeight="33.0" prefWidth="62.0">
-                     <children>
-                        <Label prefHeight="31.0" prefWidth="46.0" text="You">
-                           <font>
-                              <Font name="Noto Sans Adlam Bold" size="14.0" />
-                           </font>
-                        </Label>
-                        <Label fx:id="labelCardsPlayer" text="4 cards">
-                           <font>
-                              <Font name="Noto Sans Adlam Regular" size="13.0" />
-                           </font>
-                           <VBox.margin>
-                              <Insets />
-                           </VBox.margin>
-                        </Label>
-                     </children>
-                     <HBox.margin>
-                        <Insets bottom="2.0" left="15.0" top="2.0" />
-                     </HBox.margin>
-                  </VBox>
-               </children>
-               <VBox.margin>
-                  <Insets bottom="20.0" />
-               </VBox.margin>
-            </HBox>
-            <HBox fx:id="boxBot1Status" prefHeight="46.0" prefWidth="177.0">
-               <children>
-                  <ImageView fitHeight="53.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../images/Bot.png" />
-                     </image>
-                     <HBox.margin>
-                        <Insets left="7.0" top="2.0" />
-                     </HBox.margin>
-                  </ImageView>
-                  <VBox prefHeight="33.0" prefWidth="62.0">
-                     <children>
-                        <Label prefHeight="31.0" prefWidth="46.0" text="Bot 1">
-                           <font>
-                              <Font name="Noto Sans Adlam Bold" size="14.0" />
-                           </font>
-                        </Label>
-                        <Label fx:id="labelCardsBot1" text="4 cards">
-                           <font>
-                              <Font name="Noto Sans Adlam Regular" size="13.0" />
-                           </font>
-                           <VBox.margin>
-                              <Insets />
-                           </VBox.margin>
-                        </Label>
-                     </children>
-                     <HBox.margin>
-                        <Insets bottom="2.0" left="10.0" top="2.0" />
-                     </HBox.margin>
-                  </VBox>
-               </children>
-               <VBox.margin>
-                  <Insets bottom="20.0" />
-               </VBox.margin>
-            </HBox>
-            <HBox fx:id="boxBot2Status" prefHeight="46.0" prefWidth="177.0">
-               <children>
-                  <ImageView fitHeight="53.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../images/Bot.png" />
-                     </image>
-                     <HBox.margin>
-                        <Insets left="7.0" top="2.0" />
-                     </HBox.margin>
-                  </ImageView>
-                  <VBox prefHeight="33.0" prefWidth="62.0">
-                     <children>
-                        <Label prefHeight="31.0" prefWidth="46.0" text="Bot 2">
-                           <font>
-                              <Font name="Noto Sans Adlam Bold" size="14.0" />
-                           </font>
-                        </Label>
-                        <Label fx:id="labelCardsBot2" text="4 cards">
-                           <font>
-                              <Font name="Noto Sans Adlam Regular" size="13.0" />
-                           </font>
-                           <VBox.margin>
-                              <Insets />
-                           </VBox.margin>
-                        </Label>
-                     </children>
-                     <HBox.margin>
-                        <Insets bottom="2.0" left="10.0" top="2.0" />
-                     </HBox.margin>
-                  </VBox>
-               </children>
-               <VBox.margin>
-                  <Insets bottom="20.0" />
-               </VBox.margin>
-            </HBox>
-            <HBox fx:id="boxBot3Status" prefHeight="46.0" prefWidth="177.0">
-               <children>
-                  <ImageView fitHeight="53.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../images/Bot.png" />
-                     </image>
-                     <HBox.margin>
-                        <Insets left="7.0" top="2.0" />
-                     </HBox.margin>
-                  </ImageView>
-                  <VBox prefHeight="33.0" prefWidth="62.0">
-                     <children>
-                        <Label prefHeight="31.0" prefWidth="46.0" text="Bot 3">
-                           <font>
-                              <Font name="Noto Sans Adlam Bold" size="14.0" />
-                           </font>
-                        </Label>
-                        <Label fx:id="labelCardsBot3" text="4 cards">
-                           <font>
-                              <Font name="Noto Sans Adlam Regular" size="13.0" />
-                           </font>
-                           <VBox.margin>
-                              <Insets />
-                           </VBox.margin>
-                        </Label>
-                     </children>
-                     <HBox.margin>
-                        <Insets bottom="2.0" left="10.0" top="2.0" />
-                     </HBox.margin>
-                  </VBox>
-               </children>
-            </HBox>
-         </children>
-      </VBox>
-   </left>
-</BorderPane>
+   </children>
+</AnchorPane>

@@ -1,6 +1,5 @@
 package org.example.CincuentazoGame.Models;
 
-import java.util.ArrayList;
 
 public class Player implements IGameLog {
     private String name;
@@ -22,6 +21,11 @@ public class Player implements IGameLog {
 
     public void addCard(Card card) {
         hand.addCard(card);
+    }
+
+    //Consult hand
+    public Hand getHand() {
+        return hand;
     }
 
 

@@ -2,27 +2,11 @@
 1. Preparación (HU-2)
 
 
+
 ### En FXML
-- Mostrar la baraja (2 del HU-2)
-- En la barra izquierda, mostrar las cartas boca abajo de las máquinas (1 y 4 del HU-2)
-- Descargar imagenes cartas para asignar (todo HU-2)
-
 - Arreglar lo del Style.css (no lo reconoce)
-
-
-<br>
-
-
-
-### HU-2 - Preparación
-- ~~El mazo restante está disponible para que los jugadores tomen cartas - Crear mazo~~
-- ~~El jugador humano y los jugadores máquina reciben 4 cartas cada uno - Repartir cartas~~
-- ~~Una carta se coloca boca arriba en la mesa como carta inicial - Carta inicial~~
-1. El juego muestra la mano inicial de cada jugador y la carta en la mesa.
-2. El resto de las cartas quedan en el mazo boca abajo.
-3. ~~Las cartas del jugador humano se muestran boca arriba.~~
-4. Las cartas de los jugadores maquina se muestran boca abajo.
-
+- Efectos en los bordes al pararme
+- Color WelcomeView
 
 
 <br>
@@ -79,6 +63,11 @@
 
 
 
+
+
+
+<br>
+<br>
 <br>
 
 
@@ -87,8 +76,27 @@
 - ~~El jugador humano podrá iniciar el juego.~~
 
 
+### HU-2 - Preparación
+- ~~El mazo restante está disponible para que los jugadores tomen cartas - Crear mazo~~
+- ~~El jugador humano y los jugadores máquina reciben 4 cartas cada uno - Repartir cartas~~
+- ~~Una carta se coloca boca arriba en la mesa como carta inicial - Carta inicial~~
+- ~~El juego muestra la mano inicial de cada jugador y la carta en la mesa.~~
+- ~~El resto de las cartas quedan en el mazo boca abajo.~~
+- ~~Las cartas del jugador humano se muestran boca arriba.~~
+- ~~Las cartas de los jugadores maquina se muestran boca abajo.~~
+
+
+
 <br>
 <br>
+
+
+### Posibles preguntas
+- Más decks
+- Hallan más de cierto tipo de cartas
+- Siempre salgan las mismas cartas
+- cambiar las cartas que restan y las que suman
+- Que una carta en específico sume o reste de más
 
 
 ## _Developers_

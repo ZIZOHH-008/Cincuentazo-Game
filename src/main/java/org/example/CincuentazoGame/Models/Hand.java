@@ -24,11 +24,19 @@ public class Hand {
     }
 
 
+    //Consult Card on Hand
+    public Card getCard(int index) {
+        return Cards.get(index);
+    }
+
+
+    //When player plays
     public void removeCard(int index) {
         Cards.remove(index);
     }
 
 
+    //To have more decks if there are few cards
     public int getSize() {
         return Cards.size();
     }
@@ -37,8 +45,5 @@ public class Hand {
     //I'm not sure
     public boolean isFull() {
         return Cards.size() == maxSize;
-    }
-    public Card getCard(int index) {
-        return Cards.get(index);
     }
 }

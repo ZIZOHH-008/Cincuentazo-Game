@@ -7,7 +7,6 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
 import org.example.CincuentazoGame.Models.*;
-import org.example.CincuentazoGame.Views.GameView;
 
 import java.io.IOException;
 
@@ -38,7 +37,6 @@ public class WelcomeController implements IGameLog {
 
     @FXML
     private void startGame() {
-
         if (selectedPlayerCount == 0) {
             alertBox.showInformationBox(
                     "Players not selected",
@@ -47,8 +45,8 @@ public class WelcomeController implements IGameLog {
             );
             return;
         }
-
         createPlayers();
+
 
         if (game.getPlayers().isEmpty()) {
             alertBox.showInformationBox(
@@ -67,12 +65,13 @@ public class WelcomeController implements IGameLog {
             Parent root = loader.load(); //Build Elements of FXML
 
             GameController gameController = loader.getController(); //Get Controller of FXML
-            gameController.setGame(game); //instance of "game" passes to GameController (game has players vector)
+            gameController. setGame(game); //instance of "game" passes to GameController (game has players vector)
             //Executes "game.dealInitialCards()" and put the first card on the table
 
             Stage gameStage = new Stage();
             gameStage.setScene(new Scene(root));
             gameStage.show();   //Create Windows
+            gameStage.setResizable(false);
 
             Stage currentStage = (Stage) startGameButton.getScene().getWindow();
             currentStage.close();   //Close WelcomeView
@@ -93,7 +92,7 @@ public class WelcomeController implements IGameLog {
         game.addPlayer((new Player("Human")));
 
         for (int i = 1; i < selectedPlayerCount; i++) {
-            game.addPlayer(new Player("CPU " + i));
+            game.addPlayer(new Player("Bot " + i));
         }
 
         logEvent("Players created");

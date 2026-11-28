@@ -9,12 +9,12 @@ public class Deck implements IGameLog {
 
     public Deck(){
         Cards = new ArrayList<>();
-        char suits[] = {'C','D','P','T'};
+        char suits[] = {'H','D','S','C'};
 
         for(int deck = 0; deck<1; deck++){   // Changing the deck comparator increases the number of decks.
             for(int i = 0; i < 4; i++){
 
-                Cards.add(new Card(11,"A",suits[i])); //A'
+                Cards.add(new Card(11,"A",suits[i])); //A
 
                 for(int j = 2; j <= 10; j++){
                     Cards.add(new Card(j, String.valueOf(j), suits[i]));    //All Cards
@@ -53,7 +53,7 @@ public class Deck implements IGameLog {
 
 
 
-    //To take the cards from underneath the deck
+    //To take the cards from underneath the deck... or we can have 3 or 4 decks
     public void recycleCards(){
 
     }
