@@ -12,13 +12,6 @@ public class Player implements IGameLog {
         this.hand = new Hand();
     }
 
-    public void takeTurn(){}
-
-    public boolean getResultRound(){
-        return resultRound;
-    }
-
-
     public void addCard(Card card) {
         hand.addCard(card);
     }
@@ -28,5 +21,10 @@ public class Player implements IGameLog {
         return hand;
     }
 
+
+    //for later, to determinate the winner
+    public boolean getResultRound(){
+        return resultRound;
+    }
 
 }

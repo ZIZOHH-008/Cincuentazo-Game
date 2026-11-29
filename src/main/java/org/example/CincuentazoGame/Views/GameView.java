@@ -5,6 +5,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import org.example.CincuentazoGame.Controllers.GameController;
+import org.example.CincuentazoGame.Models.Game;
 
 import java.io.IOException;
 
@@ -28,7 +29,7 @@ public class GameView extends Stage {
         sizeToScene();
     }
 
-    public void startNewGame() {
-        controller.startNewGame();
+    public void startNewGame(Game game) {
+        controller.setGame(game);
     }
 }

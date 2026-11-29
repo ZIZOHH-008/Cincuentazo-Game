@@ -1,34 +1,32 @@
 ## Por el momento
-1. Preparación (HU-2)
+0. GameController tiene métodos que deberían estar en GameView
+1. Boton de salir 
+2. Boton ayuda: Game y Welcome (Ventana de advertencia con instrucciones)
+3. Informar cartas en el Deck en el repectivo field 
+4. HU-3 - Validar lo de poner carta válida sin exceder 50 (alertbox maybe)
+5. HU-3 + HU-5
 
 
 
-### En FXML
-- Arreglar lo del Style.css (no lo reconoce)
-- Efectos en los bordes al pararme
+### Futuro
 - Color WelcomeView
+- Efectos en los bordes al pararme
+  - Arreglar lo del Style.css (no lo reconoce)
+
+- Se está poniendo lento... PONER HILOS
+- Pasar todos los métodos a publicos como en POO
 
 
 <br>
 
 
 ### HU-3 Jugar carta
-- El jugador humano puede seleccionar una carta que cumple con la regla de no exceder el 50 la suma de la mesa.
-- El jugador maquina puede seleccionar una carta en un tiempo entre 2 a 4 segundos que cumple con la regla de no exceder el 50 la suma de la mesa.
-- La carta jugada se coloca encima de la carta anterior en la mesa.
-- La carta seleccionada se mueve de la mano del jugador a la mesa.
-- Se actualiza la carta visible en la mesa.
+- ~~La carta jugada se coloca encima de la carta anterior en la mesa.~~
+- ~~La carta seleccionada se mueve de la mano del jugador a la mesa.~~
+- ~~Se actualiza la carta visible en la mesa.~~
+- ~~El jugador humano puede seleccionar una carta que cumple con la regla de no exceder el 50 la suma de la mesa.
+- ~~El jugador maquina puede seleccionar una carta en un tiempo entre 2 a 4 segundos que cumple con la regla de no exceder el 50 la suma de la mesa.
 
-
-<br>
-
-
-### HU-4 Tomar carta del mazo
-- El jugador humano puede tomar una carta del mazo después de jugar una en la mesa.
-- El jugador maquina puede tomar una carta del mazo en un tiempo entre 2 a 4 segundos después de jugar una en la mesa.
-- La carta tomada se agrega a la mano del jugador.
-- La mano del jugador se actualiza con la nueva carta.
-- El turno pasa al siguiente jugador.
 
 
 <br>
@@ -86,6 +84,16 @@
 - ~~Las cartas de los jugadores maquina se muestran boca abajo.~~
 
 
+### HU-4 Tomar carta del mazo
+- ~~El jugador humano puede tomar una carta del mazo después de jugar una en la mesa.~~
+- ~~El jugador maquina puede tomar una carta del mazo en un tiempo entre 2 a 4 segundos después de jugar una en la mesa.~~
+- ~~La carta tomada se agrega a la mano del jugador.~~
+- ~~La mano del jugador se actualiza con la nueva carta.~~
+- ~~El turno pasa al siguiente jugador.~~
+
+
+
+
 
 <br>
 <br>
@@ -95,8 +103,15 @@
 - Más decks
 - Hallan más de cierto tipo de cartas
 - Siempre salgan las mismas cartas
-- cambiar las cartas que restan y las que suman
+- cambiar las cartas que restan y las que suman (cambiar valores, específicamente a una carta, o en general)
+  - Que sumen lo que vale la carta
 - Que una carta en específico sume o reste de más
+- Que no muestren el reverso, sino la carta que tienen
+- Son 4 cartas, puede pedir que sean más o menos
+- Una casilla de carta injugable
+- El jugador humano empiece de segundo, tercero, etc.
+- El jugador humano sea automático como una máquina
+- El máximo ya no sea 50, sino otro valor
 
 
 ## _Developers_
