@@ -15,7 +15,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="689.0" prefWidth="1060.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.CincuentazoGame.Controllers.GameController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="689.0" prefWidth="1060.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.CincuentazoGame.Controllers.GameController">
    <children>
       <ImageView fitHeight="689.0" fitWidth="1114.0" pickOnBounds="true" preserveRatio="true">
          <image>
@@ -188,7 +188,7 @@
                         <Insets left="12.0" top="2.0" />
                      </HBox.margin>
                   </ImageView>
-                  <Label prefHeight="52.0" prefWidth="41.0" text="Bot 1" textFill="WHITE">
+                  <Label fx:id="labelBot1" prefHeight="52.0" prefWidth="41.0" text="Bot 1" textFill="WHITE">
                      <font>
                         <Font name="Noto Sans Adlam Bold" size="14.0" />
                      </font>
@@ -243,7 +243,7 @@
       </Button>
       <VBox layoutX="493.0" layoutY="25.0" prefHeight="98.0" prefWidth="121.0">
          <children>
-            <HBox fx:id="boxBot1Status1" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="52.0" prefWidth="109.0">
+            <HBox fx:id="boxBot2Status" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="52.0" prefWidth="109.0">
                <children>
                   <ImageView fitHeight="42.0" fitWidth="43.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -253,7 +253,7 @@
                         <Insets left="12.0" top="2.0" />
                      </HBox.margin>
                   </ImageView>
-                  <Label prefHeight="52.0" prefWidth="58.0" text="Bot 1" textFill="WHITE">
+                  <Label fx:id="labelBot2" prefHeight="52.0" prefWidth="58.0" text="Bot 1" textFill="WHITE">
                      <font>
                         <Font name="Noto Sans Adlam Bold" size="14.0" />
                      </font>
@@ -300,7 +300,7 @@
       </VBox>
       <VBox layoutX="910.0" layoutY="296.0" prefHeight="98.0" prefWidth="121.0">
          <children>
-            <HBox fx:id="boxBot1Status2" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="52.0" prefWidth="109.0">
+            <HBox fx:id="boxBot3Status" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="52.0" prefWidth="109.0">
                <children>
                   <ImageView fitHeight="42.0" fitWidth="43.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -310,7 +310,7 @@
                         <Insets left="12.0" top="2.0" />
                      </HBox.margin>
                   </ImageView>
-                  <Label prefHeight="52.0" prefWidth="38.0" text="Bot 1" textFill="WHITE">
+                  <Label fx:id="labelBot3" prefHeight="52.0" prefWidth="38.0" text="Bot 1" textFill="WHITE">
                      <font>
                         <Font name="Noto Sans Adlam Bold" size="14.0" />
                      </font>

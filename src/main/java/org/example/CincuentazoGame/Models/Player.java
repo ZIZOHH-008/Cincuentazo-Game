@@ -12,6 +12,10 @@ public class Player implements IGameLog {
         this.hand = new Hand();
     }
 
+    public String getName() {
+        return name;
+    }
+
     public void takeTurn(){}
 
     public boolean getResultRound(){
@@ -27,6 +31,8 @@ public class Player implements IGameLog {
     public Hand getHand() {
         return hand;
     }
+
+
 
 
 }
