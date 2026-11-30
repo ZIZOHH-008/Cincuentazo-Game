@@ -2,6 +2,7 @@ package org.example.CincuentazoGame.Controllers;
 
 import javafx.animation.PauseTransition;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -13,6 +14,7 @@ import org.example.CincuentazoGame.Models.Game;
 import org.example.CincuentazoGame.Models.Hand;
 import org.example.CincuentazoGame.Models.Player;
 import org.example.CincuentazoGame.Views.CardImage;
+import org.example.CincuentazoGame.Views.GameView;
 
 import java.util.ArrayList;
 import java.util.Random;
@@ -56,86 +58,7 @@ public class GameController {
     private Card selectedCard;
     private Random random = new Random();
     private boolean cardPlayed = false;
-
-
-
-    // THIS MUST BE IN GAMEVIEW (I think)
-    private void updateGameView() {
-        updatePlayerCards();
-        updateTable();
-        updateTurnLabel();
-    }
-    private void updateTable() {
-        imageLastCard.setImage(
-                CardImage.getCardImage(game.getTableCard())
-        );
-        labelSum.setText(String.valueOf(game.getTableSum()));
-    }
-    private void updatePlayerCards() {
-        Hand hand = game.getHumanPlayer().getHand();
-        ImageView[] cardImages = {
-                image1Card,
-                image2Card,
-                image3Card,
-                image4Card
-        };
-
-        for (int i = 0; i < cardImages.length; i++) {
-            if (i < hand.getSize()) {
-                cardImages[i].setImage(
-                        CardImage.getCardImage(hand.getCard(i))
-                );
-            } else {
-                cardImages[i].setImage(null);
-            }
-        }
-    }
-    private void updateTurnLabel() {
-        Player currentPlayer = game.getCurrentPlayer();
-
-        if (currentPlayer == game.getHumanPlayer()) {
-            labelTurn.setText("You");
-            return;
-        }
-
-        int botNumber = game.getPlayers().indexOf(currentPlayer);
-
-        labelTurn.setText("Bot " + botNumber);
-    }
-
-    private void updateBotVisibility() {
-        int playerCount = game.getPlayers().size();
-
-        boxBot1Status.setVisible(playerCount >= 2);
-        boxBot1Status.setManaged(playerCount >= 2);
-
-        boxBot2Status.setVisible(playerCount >= 3);
-        boxBot2Status.setManaged(playerCount >= 3);
-
-        boxBot3Status.setVisible(playerCount >= 4);
-        boxBot3Status.setManaged(playerCount >= 4);
-    }
-    private void hideBotCard(int botIndex) {
-        ImageView[] botCards = {
-                cardBot1,
-                cardBot2,
-                cardBot3
-        };
-
-        botCards[botIndex].setVisible(false);
-        botCards[botIndex].setManaged(false);
-    }
-    private void showBotCard(int botIndex) {
-        ImageView[] botCards = {
-                cardBot1,
-                cardBot2,
-                cardBot3
-        };
-
-        botCards[botIndex].setVisible(true);
-        botCards[botIndex].setManaged(true);
-    }
-
+    private GameView gameView;
 
 
 
@@ -148,15 +71,25 @@ public class GameController {
 
         playCardButton.setOnAction(event -> playSelectedCard());
         buttonDeck.setOnAction(event -> takeCard());
+
+
+        //GameView instance save references to components (show it and that methods)
+        gameView = new GameView(
+                imageLastCard,
+                new ImageView[] {image1Card, image2Card, image3Card, image4Card},
+                labelSum, labelTurn,
+                new Node[]{ boxBot1Status,boxBot2Status,boxBot3Status}, //show it or deleted (depend of the players)
+                new ImageView[]{cardBot1,cardBot2,cardBot3}
+        );
     }
 
     public void setGame(Game game) {
         this.game = game;
 
         game.dealInitialCards();
-        updateTurnLabel();
-        updateGameView();
-        updateBotVisibility();
+        gameView.updateTurnLabel(game);
+        gameView.updateGameView(game);
+        gameView.updateBotVisibility(game.getPlayers().size());
     }
 
 
@@ -199,7 +132,7 @@ public class GameController {
         selectedCard = null;
         selectedCardField.clear();
 
-        updateGameView();
+        gameView.updateGameView(game);
     }
 
 
@@ -232,9 +165,9 @@ public class GameController {
         }
 
         cardPlayed = false;
-        updateGameView();
+        gameView.updateGameView(game);
         game.advanceTurn();
-        updateTurnLabel();
+        gameView.updateTurnLabel(game);
         startNextTurn();
     }
 
@@ -282,8 +215,8 @@ public class GameController {
             return;
         }
 
-        hideBotCard(botIndex);
-        updateTable();
+        gameView.hideBotCard(botIndex);
+        gameView.updateTable(game);
 
         takeBotCard(botIndex);
     }
@@ -302,9 +235,9 @@ public class GameController {
                 return;
             }
 
-            showBotCard(botIndex);
+            gameView.showBotCard(botIndex);
             game.advanceTurn();
-            updateTurnLabel();
+            gameView.updateTurnLabel(game);
             startNextTurn();
         });
 
