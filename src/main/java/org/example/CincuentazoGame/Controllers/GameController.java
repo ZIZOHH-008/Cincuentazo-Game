@@ -9,11 +9,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
-import org.example.CincuentazoGame.Models.Card;
-import org.example.CincuentazoGame.Models.Game;
-import org.example.CincuentazoGame.Models.Hand;
-import org.example.CincuentazoGame.Models.Player;
-import org.example.CincuentazoGame.Views.CardImage;
+import org.example.CincuentazoGame.Models.*;
 import org.example.CincuentazoGame.Views.GameView;
 
 import java.util.ArrayList;
@@ -59,6 +55,8 @@ public class GameController {
     private Random random = new Random();
     private boolean cardPlayed = false;
     private GameView gameView;
+    private final AlertBox alertBox = new AlertBox();
+    private PauseTransition botDelay;
 
 
 
@@ -71,25 +69,23 @@ public class GameController {
 
         playCardButton.setOnAction(event -> playSelectedCard());
         buttonDeck.setOnAction(event -> takeCard());
-
-
-        //GameView instance save references to components (show it and that methods)
-        gameView = new GameView(
-                imageLastCard,
-                new ImageView[] {image1Card, image2Card, image3Card, image4Card},
-                labelSum, labelTurn,
-                new Node[]{ boxBot1Status,boxBot2Status,boxBot3Status}, //show it or deleted (depend of the players)
-                new ImageView[]{cardBot1,cardBot2,cardBot3}
-        );
+        exitButton.setOnAction(event -> exitGame());
     }
 
     public void setGame(Game game) {
         this.game = game;
 
         game.dealInitialCards();
+        gameView.updateDeckCounter(game, numberCardsDeck);
+
         gameView.updateTurnLabel(game);
         gameView.updateGameView(game);
         gameView.updateBotVisibility(game.getPlayers().size());
+    }
+
+    //Connect Controller to the view to avoid creating another window
+    public void setGameView(GameView gameView) {
+        this.gameView = gameView;
     }
 
 
@@ -106,6 +102,17 @@ public class GameController {
 
         Hand hand = player.getHand();
         if (cardIndex >= hand.getSize()) {
+            return;
+        }
+
+        Card card = hand.getCard(cardIndex);
+
+        if (!game.getPlayableCards(player).contains(card)) {
+            alertBox.showInformationBox(
+                    "Invalid card",
+                    "You can not play this card",
+                    "You can not select this card because it would exceed 50"
+            );
             return;
         }
 
@@ -163,6 +170,7 @@ public class GameController {
         if (!drawn) {
             return;
         }
+        gameView.updateDeckCounter(game, numberCardsDeck);
 
         cardPlayed = false;
         gameView.updateGameView(game);
@@ -222,11 +230,11 @@ public class GameController {
     }
 
     private void takeBotCard(int botIndex) {
-        PauseTransition delay = new PauseTransition(
+        botDelay = new PauseTransition(
                 Duration.millis(getRandomDelay())
         );
 
-        delay.setOnFinished(event -> {
+        botDelay.setOnFinished(event -> {
             Player bot = game.getCurrentPlayer();
 
             boolean drawn = game.drawCard(bot);
@@ -234,6 +242,7 @@ public class GameController {
             if (!drawn) {
                 return;
             }
+            gameView.updateDeckCounter(game, numberCardsDeck);
 
             gameView.showBotCard(botIndex);
             game.advanceTurn();
@@ -241,10 +250,46 @@ public class GameController {
             startNextTurn();
         });
 
-        delay.play();
+        botDelay.play();
     }
 
     private double getRandomDelay() {
         return 2000 + random.nextInt(2001);
+    }
+
+
+    //To deleted that data leak
+    public void stopBotTurn() {
+        if (botDelay != null) {
+            botDelay.stop();
+            botDelay = null;
+        }
+    }
+
+
+    public void exitGame() {
+        stopBotTurn();
+        gameView.exitGame();
+    }
+
+
+
+    //Getters of the elements (avoid another constructor in GameView)
+    public ImageView getImageLastCard() {
+        return imageLastCard;
+    }
+    public ImageView[] getCardImages() {
+        return new ImageView[] {image1Card, image2Card, image3Card, image4Card};
+    }
+    public Label getLabelSum() {
+        return labelSum;
+    }
+    public Label getLabelTurn() {
+        return labelTurn;
+    }
+    public Node[] getBotStatusBoxes() {
+        return new Node[] {boxBot1Status, boxBot2Status, boxBot3Status};}
+    public ImageView[] getBotCards() {
+        return new ImageView[] {cardBot1, cardBot2, cardBot3};
     }
 }

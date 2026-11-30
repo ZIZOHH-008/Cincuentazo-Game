@@ -12,6 +12,7 @@ public class Game implements IGameLog{
     private Card tableCard;
     private int currentPlayerIndex = 0; //0 is always human player
     public int tableSum = 0;
+    private ArrayList<Card> tableCards = new ArrayList<>(); //To save the cards that have been played
 
 
 
@@ -23,7 +24,6 @@ public class Game implements IGameLog{
 
 
     public boolean playCard(Player player, Card card, int aceValue) {
-
         if (!player.getHand().containsCard(card)) {
             return false;
         }
@@ -44,8 +44,17 @@ public class Game implements IGameLog{
 
         tableSum += cardValue;
         tableCard = card;
+        tableCards.add(card);
 
-        logEvent("Player played " + card.getLetterNumber());
+
+        //To see on the console
+        Player currentPlayer = getCurrentPlayer();
+        if (currentPlayer == getHumanPlayer()) {
+            logEvent("Human played " + card.getLetterNumber());
+        } else {
+            int botNumber = getPlayers().indexOf(currentPlayer);
+            logEvent("Bot " + (botNumber) + " played " + card.getLetterNumber());
+        }
 
         return true;
     }
@@ -89,6 +98,7 @@ public class Game implements IGameLog{
         }
         logEvent("Cards added to players' hand, and First card on table");
         tableCard = deck.dealCard(); //Initial card in the table
+        tableCards.add(tableCard); //Save the initial card (to recyclyng later)
         tableSum = getCardValue(tableCard, 11);
     }
 
@@ -158,24 +168,55 @@ public class Game implements IGameLog{
             return false;
         }
 
+        //Recycle cards
+        if (deck.remainCards() == 0) {
+            recycleTableCards();
+        }
         Card card = deck.dealCard();
 
         if (card == null) {
             return false;
         }
 
+
         player.addCard(card);
-        logEvent("Player drew a card");
+
+        Player currentPlayer = getCurrentPlayer();
+        if (currentPlayer == getHumanPlayer()) {
+            logEvent("Human drew a card ");
+        } else {
+            int botNumber = getPlayers().indexOf(currentPlayer);
+            logEvent("Bot " + (botNumber) + " drew a card");
+        }
 
         return true;
     }
 
 
+    private void recycleTableCards() {
+        if (tableCards.size() <= 1) {
+            return;
+        }
+
+        ArrayList<Card> recycledCards = new ArrayList<>(
+                tableCards.subList(0, tableCards.size() - 1)
+        );
+
+        deck.recycleCards(recycledCards);
+
+        tableCards.clear();
+        tableCards.add(tableCard);
+    }
+
+
+    public int getRemainCards() {
+        return deck.remainCards();
+    }
+
 
 
 
     //============== For Final (I think, I'm not sure)==============
-    //We can create delete and create new objects when exit and enter on game
     public void detWinner(){}
 
     public void rebootHands(){}

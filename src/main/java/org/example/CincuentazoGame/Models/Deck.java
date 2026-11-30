@@ -52,9 +52,11 @@ public class Deck implements IGameLog {
     }
 
 
+    //To take the cards that have been played
+    public void recycleCards(ArrayList<Card> recycledCards) {
+        Cards.addAll(recycledCards);
+        Shuffle();
 
-    //To take the cards from underneath the deck... or we can have 3 or 4 decks
-    public void recycleCards(){
-
+        logEvent("Cards recycled into deck");
     }
 }

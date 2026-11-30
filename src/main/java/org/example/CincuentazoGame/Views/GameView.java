@@ -5,6 +5,7 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
 import org.example.CincuentazoGame.Controllers.GameController;
@@ -28,21 +29,6 @@ public class GameView extends Stage {
 
 
 
-    //constructor to have elements of FXML
-    public GameView(ImageView imageLastCard, ImageView[] cardImages, Label labelSum, Label labelTurn,
-                    Node[] botStatusBoxes, ImageView[] botCards) {
-
-                this.imageLastCard = imageLastCard;
-                this.cardImages = cardImages;
-                this.labelSum = labelSum;
-                this.labelTurn = labelTurn;
-                this.botStatusBoxes = botStatusBoxes;
-                this.botCards = botCards;
-            }
-
-
-
-
     public GameView() throws IOException {
         FXMLLoader loader = new FXMLLoader(
                 getClass().getResource("/org/example/CincuentazoGame/GameView.fxml")
@@ -50,6 +36,15 @@ public class GameView extends Stage {
 
         Parent root = loader.load();
         controller = loader.getController();
+
+        controller.setGameView(this);
+
+        imageLastCard = controller.getImageLastCard();
+        cardImages = controller.getCardImages();
+        labelSum = controller.getLabelSum();
+        labelTurn = controller.getLabelTurn();
+        botStatusBoxes = controller.getBotStatusBoxes();
+        botCards = controller.getBotCards();
 
         setTitle("Cincuentazo");
         setScene(new Scene(root));
@@ -123,6 +118,12 @@ public class GameView extends Stage {
     }
 
 
+    public void updateDeckCounter(Game game, TextField numberCardsDeck) {
+        numberCardsDeck.setText(String.valueOf(game.getRemainCards()));
+    }
+
+
+
     public void hideBotCard(int botIndex) {
         botCards[botIndex].setVisible(false);
         botCards[botIndex].setManaged(false);
@@ -132,5 +133,16 @@ public class GameView extends Stage {
     public void showBotCard(int botIndex) {
         botCards[botIndex].setVisible(true);
         botCards[botIndex].setManaged(true);
+    }
+
+
+
+    public void exitGame() {
+        try {
+            new WelcomeView().start(new Stage());
+            close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }
