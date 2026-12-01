@@ -136,6 +136,20 @@ public class GameView extends Stage {
     }
 
 
+    public void hideBotPlayer(int botIndex) {
+        if (botIndex < 0 || botIndex >= botCards.length) {
+            return;
+        }
+
+        botCards[botIndex].setVisible(false);
+        botCards[botIndex].setManaged(false);
+
+        botStatusBoxes[botIndex].setVisible(false);
+        botStatusBoxes[botIndex].setManaged(false);
+    }
+
+
+
 
     public void exitGame() {
         try {

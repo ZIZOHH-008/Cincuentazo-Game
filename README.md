@@ -1,9 +1,3 @@
-### HU-5 Eliminación jugador
-- Un jugador es eliminado cuando en su mano no tenga una carta para jugar.
-  -  Actualmente, si el bot no tiene que jugar, el juego se queda ahí infinitamente
-- Las cartas del jugador eliminado son enviadas al mazo y quedan disponibles para ser tomadas por un jugador.
-
-
 ### HU-6 Final
 - Se finalizará el juego cuando solo queda un jugador en juego.
 - Declara ganador al único jugador en juego.
@@ -48,7 +42,7 @@
 - El jugador humano empiece de segundo, tercero, etc.
 - El jugador humano sea automático como una máquina
 - El máximo ya no sea 50, sino otro valor
-
+- As sume 11 cuando pueda en lugar de 10
 
 
 ## _Developers_

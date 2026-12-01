@@ -10,8 +10,10 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 import org.example.CincuentazoGame.Models.*;
+import org.example.CincuentazoGame.Views.FinalView;
 import org.example.CincuentazoGame.Views.GameView;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Random;
 
@@ -57,6 +59,7 @@ public class GameController {
     private GameView gameView;
     private final AlertBox alertBox = new AlertBox();
     private PauseTransition botDelay;
+    private boolean gameFinished = false;
 
 
 
@@ -73,6 +76,7 @@ public class GameController {
     }
 
     public void setGame(Game game) {
+        gameFinished = false;
         this.game = game;
 
         game.dealInitialCards();
@@ -81,6 +85,8 @@ public class GameController {
         gameView.updateTurnLabel(game);
         gameView.updateGameView(game);
         gameView.updateBotVisibility(game.getPlayers().size());
+
+        startNextTurn();
     }
 
     //Connect Controller to the view to avoid creating another window
@@ -117,7 +123,15 @@ public class GameController {
         }
 
         selectedCard = hand.getCard(cardIndex);
-        int cardValue = game.getCardValue(selectedCard, 1);
+
+        int aceValue = 10;
+        if (selectedCard.getLetterNumber().equals("A")) {
+            if (game.getTableSum() + 10 > 50) {
+                aceValue = 1;
+            }
+        }
+        int cardValue = game.getCardValue(selectedCard, aceValue);
+
         selectedCardField.setText(String.valueOf(cardValue));
     }
 
@@ -128,7 +142,12 @@ public class GameController {
 
         Player player = game.getCurrentPlayer();
 
-        boolean played = game.playCard(player, selectedCard, 1);
+        int aceValue = 1;
+        if (selectedCard.getLetterNumber().equals("A")) {
+            aceValue = game.getAceValue();
+        }
+
+        boolean played = game.playCard(player, selectedCard, aceValue);
 
         if (!played) {
             return;
@@ -145,9 +164,39 @@ public class GameController {
 
 
     private void startNextTurn() {
+        if (game == null) {
+            return;
+        }
+
+        if (!game.isRoundActive()) {
+            finishGame();
+            return;
+        }
+
         Player currentPlayer = game.getCurrentPlayer();
 
-        if (currentPlayer == game.getHumanPlayer()) {  //if players is a human, finish this method
+        if (game.getPlayableCards(currentPlayer).isEmpty()) {
+            boolean eliminated = game.checkPlayerElimination(currentPlayer);
+
+            if (eliminated) {
+                if (currentPlayer != game.getHumanPlayer()) {
+                    gameView.hideBotPlayer(currentPlayer.getBotViewIndex());
+                }
+
+                gameView.updateDeckCounter(game, numberCardsDeck);
+                gameView.updateGameView(game);
+
+                if (!game.isRoundActive()) {
+                    finishGame();
+                    return;
+                }
+
+                startNextTurn();
+                return;
+            }
+        }
+
+        if (currentPlayer == game.getHumanPlayer()) {
             return;
         }
 
@@ -188,7 +237,7 @@ public class GameController {
             return;
         }
 
-        int botIndex = game.getPlayers().indexOf(currentPlayer) - 1;
+        int botIndex = currentPlayer.getBotViewIndex();
 
         PauseTransition delay = new PauseTransition(
                 Duration.millis(getRandomDelay())
@@ -204,17 +253,16 @@ public class GameController {
         ArrayList<Card> playableCards = game.getPlayableCards(bot);
 
         if (playableCards.isEmpty()) {
-            // A1, this fuction for later, deleted users
+            startNextTurn();
             return;
         }
 
         int cardIndex = random.nextInt(playableCards.size());
         Card selectedCard = playableCards.get(cardIndex);
 
-        int aceValue = 1;
-
+        int aceValue = 10;
         if (selectedCard.getLetterNumber().equals("A")) {
-            aceValue = 1;
+            aceValue = game.getAceValue();
         }
 
         boolean played = game.playCard(bot, selectedCard, aceValue);
@@ -267,10 +315,43 @@ public class GameController {
     }
 
 
+    private void finishGame() {
+        if (gameFinished) {
+            return;
+        }
+
+        gameFinished = true;
+        stopBotTurn();
+
+        boolean humanWon = game.detWinner() == game.getHumanPlayer();
+
+        PauseTransition delay = new PauseTransition(
+                Duration.seconds(3)
+        );
+
+        delay.setOnFinished(event -> {
+            try {
+                FinalView finalView = new FinalView(humanWon);
+
+                gameView.close();
+                finalView.show();
+
+            } catch (IOException exception) {
+                exception.printStackTrace();
+            }
+        });
+
+        delay.play();
+    }
+
+
     public void exitGame() {
         stopBotTurn();
         gameView.exitGame();
     }
+
+
+
 
 
 

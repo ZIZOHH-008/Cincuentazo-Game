@@ -59,4 +59,8 @@ public class Deck implements IGameLog {
 
         logEvent("Cards recycled into deck");
     }
+
+    public void addCardsDeck(ArrayList<Card> cards) {
+        Cards.addAll(cards);
+    }
 }

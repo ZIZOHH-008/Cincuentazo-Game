@@ -55,4 +55,12 @@ public class Hand implements IGameLog {
     public boolean isFull() {
         return Cards.size() == maxSize;
     }
+
+
+    public ArrayList<Card> removeAllCards() {
+        ArrayList<Card> removedCards = new ArrayList<>(Cards);
+        Cards.clear();
+
+        return removedCards;
+    }
 }

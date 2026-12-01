@@ -4,7 +4,7 @@ import java.util.ArrayList;
 
 
 
-public class Game implements IGameLog{
+public class Game implements IGameLog {
     private boolean StatusRound = true;
 
     private ArrayList<Player> players;
@@ -13,8 +13,7 @@ public class Game implements IGameLog{
     private int currentPlayerIndex = 0; //0 is always human player
     public int tableSum = 0;
     private ArrayList<Card> tableCards = new ArrayList<>(); //To save the cards that have been played
-
-
+    private Player humanPlayer;
 
 
     public Game() {
@@ -60,7 +59,6 @@ public class Game implements IGameLog{
     }
 
 
-
     //============== About players ==============
     public ArrayList<Player> getPlayers() {
         return players;
@@ -70,9 +68,50 @@ public class Game implements IGameLog{
         players.add(player);
     }
 
-    public Player getHumanPlayer() {
-        return players.get(0); //Always the first player in the vector
+
+    public void setHumanPlayer(Player player) {
+        humanPlayer = player;
     }
+
+
+    public Player getHumanPlayer() {
+        return humanPlayer;
+    }
+
+
+    public boolean checkPlayerElimination(Player player) {
+        if (player == null || !players.contains(player)) {
+            return false;
+        }
+
+        ArrayList<Card> playableCards = getPlayableCards(player);
+
+        if (!playableCards.isEmpty()) {
+            return false;
+        }
+
+        int playerIndex = players.indexOf(player);
+        ArrayList<Card> removedCards = player.getHand().removeAllCards();
+        deck.addCardsDeck(removedCards);
+        logEvent("Player eliminated: " + player.getName());
+        players.remove(player);
+
+        // Adjust the current player index after removing one
+        if (playerIndex < currentPlayerIndex) {
+            currentPlayerIndex--;
+        }
+
+        if (currentPlayerIndex >= players.size()) {
+            currentPlayerIndex = 0;
+        }
+
+        if (player == humanPlayer || players.size() <= 1) {
+            endRound();
+        }
+
+        return true;
+    }
+
 
     public Player getCurrentPlayer() {
         return players.get(currentPlayerIndex);
@@ -89,6 +128,7 @@ public class Game implements IGameLog{
 
 
 
+
     //============== About cards and Game state ==============
     public void dealInitialCards() {
         for (Player player : players) { //Cards for players
@@ -99,7 +139,7 @@ public class Game implements IGameLog{
         logEvent("Cards added to players' hand, and First card on table");
         tableCard = deck.dealCard(); //Initial card in the table
         tableCards.add(tableCard); //Save the initial card (to recyclyng later)
-        tableSum = getCardValue(tableCard, 11);
+        tableSum = getCardValue(tableCard, 1);
     }
 
 
@@ -119,6 +159,13 @@ public class Game implements IGameLog{
         }
 
         return card.getValue();
+    }
+
+    public int getAceValue() {
+        if (tableSum + 10 > 50) {
+            return 1;
+        }
+        return 10;
     }
 
 
@@ -213,16 +260,24 @@ public class Game implements IGameLog{
         return deck.remainCards();
     }
 
+    public boolean isRoundActive() {
+        return StatusRound;
+    }
+
+    public void endRound() {
+        StatusRound = false;
+    }
 
 
+    public Player detWinner() {
+        if (players.size() != 1) {
+            return null;
+        }
+        return players.get(0);
+    }
 
-    //============== For Final (I think, I'm not sure)==============
-    public void detWinner(){}
+    public boolean hasWinner() {
+        return detWinner() != null;
+    }
 
-    public void rebootHands(){}
-
-
-    public void startRound(){}
-
-    public void endRound(){}
-}
+};

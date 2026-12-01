@@ -74,10 +74,15 @@ public class WelcomeController implements IGameLog {
 
     private void createPlayers() {
         game.getPlayers().clear();
-        game.addPlayer((new Player("Human")));
+
+        Player human = new Player("Human");
+
+        game.addPlayer(human);
+        game.setHumanPlayer(human);
 
         for (int i = 1; i < selectedPlayerCount; i++) {
-            game.addPlayer(new Player("Bot " + i));
+            Player bot = new Player("Bot " + i, i - 1);
+            game.addPlayer(bot);
         }
 
         logEvent("Players created");
