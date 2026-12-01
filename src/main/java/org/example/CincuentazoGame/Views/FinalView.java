@@ -11,7 +11,7 @@ import java.io.IOException;
 
 public class FinalView extends Stage {
 
-    public FinalView(boolean humanWon) throws IOException {
+    public FinalView(String winnerName, boolean humanWon) throws IOException {
         FXMLLoader loader = new FXMLLoader(
                 getClass().getResource(
                         "/org/example/CincuentazoGame/FinalView.fxml"
@@ -21,7 +21,7 @@ public class FinalView extends Stage {
         Parent root = loader.load();
 
         FinalController controller = loader.getController();
-        controller.setResult(humanWon);
+        controller.setResult(winnerName, humanWon);
 
         setTitle("Cincuentazo - Game Over");
         setScene(new Scene(root));

@@ -1,6 +1,7 @@
 package org.example.CincuentazoGame.Controllers;
 
 import javafx.animation.PauseTransition;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
@@ -38,7 +39,6 @@ public class GameController {
     @FXML private ImageView image3Card;
     @FXML private ImageView image4Card;
     @FXML private ImageView imageLastCard;
-    @FXML private ImageView imageDeck; //I think we're never going to use this
 
     @FXML private Button exitButton;
     @FXML private Button helpButtom;
@@ -179,7 +179,17 @@ public class GameController {
             boolean eliminated = game.checkPlayerElimination(currentPlayer);
 
             if (eliminated) {
-                if (currentPlayer != game.getHumanPlayer()) {
+                if (currentPlayer == game.getHumanPlayer()) {
+                    gameView.hideHumanCards();
+
+                    Platform.runLater(() -> {
+                        alertBox.showInformationBox(
+                                "Player eliminated",
+                                "You have been eliminated!",
+                                "The bots will continue playing until a winner is determined."
+                        );
+                    });
+                } else {
                     gameView.hideBotPlayer(currentPlayer.getBotViewIndex());
                 }
 
@@ -323,7 +333,14 @@ public class GameController {
         gameFinished = true;
         stopBotTurn();
 
-        boolean humanWon = game.detWinner() == game.getHumanPlayer();
+        Player winner = game.detWinner();
+
+        if (winner == null) {
+            return;
+        }
+
+        boolean humanWon = (winner == game.getHumanPlayer());
+        String winnerName = winner.getName();
 
         PauseTransition delay = new PauseTransition(
                 Duration.seconds(3)
@@ -331,7 +348,7 @@ public class GameController {
 
         delay.setOnFinished(event -> {
             try {
-                FinalView finalView = new FinalView(humanWon);
+                FinalView finalView = new FinalView(winnerName, humanWon);
 
                 gameView.close();
                 finalView.show();
@@ -349,7 +366,6 @@ public class GameController {
         stopBotTurn();
         gameView.exitGame();
     }
-
 
 
 

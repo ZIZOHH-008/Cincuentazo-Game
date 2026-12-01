@@ -105,7 +105,7 @@ public class Game implements IGameLog {
             currentPlayerIndex = 0;
         }
 
-        if (player == humanPlayer || players.size() <= 1) {
+        if (players.size() <= 1) {
             endRound();
         }
 

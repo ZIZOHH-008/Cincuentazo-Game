@@ -93,7 +93,6 @@ public class GameView extends Stage {
 
 
     public void updateTurnLabel(Game game) {
-
         Player currentPlayer = game.getCurrentPlayer();
 
         if (currentPlayer == game.getHumanPlayer()) {
@@ -101,7 +100,7 @@ public class GameView extends Stage {
             return;
         }
 
-        int botNumber = game.getPlayers().indexOf(currentPlayer);
+        int botNumber = currentPlayer.getBotViewIndex() + 1;
 
         labelTurn.setText("Bot " + botNumber);
     }
@@ -148,6 +147,13 @@ public class GameView extends Stage {
         botStatusBoxes[botIndex].setManaged(false);
     }
 
+    public void hideHumanCards() {
+        for (ImageView cardImage : cardImages) {
+            cardImage.setImage(null);
+            cardImage.setVisible(false);
+            cardImage.setManaged(false);
+        }
+    }
 
 
 

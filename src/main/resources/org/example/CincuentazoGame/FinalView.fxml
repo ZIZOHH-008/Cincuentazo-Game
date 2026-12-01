@@ -24,6 +24,6 @@
             <Font size="31.0" />
          </font>
       </Label>
-      <Button mnemonicParsing="false" prefHeight="32.0" prefWidth="92.0" text="exitButton" />
+      <Button fx:id="exitButton" mnemonicParsing="false" onAction="#exitGame" prefHeight="32.0" prefWidth="92.0" text="exitButton" />
    </children>
 </AnchorPane>

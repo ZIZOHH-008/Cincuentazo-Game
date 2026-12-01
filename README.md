@@ -1,25 +1,14 @@
-### HU-6 Final
-- Se finalizará el juego cuando solo queda un jugador en juego.
-- Declara ganador al único jugador en juego.
-
-
-<br>
-
-
 ### Later
-- Boton ayuda: Game y Welcome (Ventana de advertencia con instrucciones) - IAlertBox?
-- Color WelcomeView
-- Arreglar lo del Style.css (no lo reconoce)
-- Efectos en los bordes al pararme en las cartas y la baraja
-- Que se note que el usuario está parado en algo (UI y UX)
+- Boton ayuda: Game y Welcome (con showInformation de AlertBox, mismo método para ambos casos)
+- FinalView fxml (solo es diseño, la funcionalidad está hecha)
 
+- Color WelcomeView ¿?
+- Efectos en los bordes al pararme en las cartas y la baraja (notar al usuario está parado en algo (UI y UX))
 
-- Los bots siempre tienen cartas útiles? (que los hgan mermar cuando esté sobre el 50)
-
-- Excepciones marcadas, no marcadas y propias (usar finally, cerrar conexiones)
-  - Advertencia de que ya no hay más cartas en el mazo - Posible caso de uso
+- Excepciones marcadas, no marcadas y propias (El código ya tiene algunas, no se cual son)
 - Implementar dos hilos
-- Mínimo un patrón de diseño (**Singlenton, Facade** --- Strategy, Adapter, Builder)
+- Mínimo un patrón de diseño (Usemos Strategy: Una carpeta en models con los algoritmos, y poner en selectBotCard)
+- Implementar por lo menos 3 Clases de pruebas unitarias (unitarias, de integración, funcionales)
 
 - Javadoc
 
@@ -29,20 +18,31 @@
 <br>
 
 
+
+
 ### Posibles preguntas
-- Más decks
-- Hallan más de cierto tipo de cartas
-- Siempre salgan las mismas cartas
+_Probablemente_
+- As sume 11 cuando pueda, en lugar de 10
 - cambiar las cartas que restan y las que suman (cambiar valores, específicamente a una carta, o en general)
-  - Que sumen lo que vale la carta
+- Que sumen lo que vale la carta
 - Que una carta en específico sume o reste de más
-- Que no muestren el reverso, sino la carta que tienen
+- El jugador humano empiece de segundo, tercero, que no sea rotativo, que sea en contra de las manecillas
+- El jugador humano sea automático como una máquina
+
+
+_Fácil, no creo_
+- El máximo ya no sea 50, sino otro valor
+- Tener más decks
+- Hayan más de cierto tipo de carta
+- Siempre salgan las mismas cartas
+
+
+_No creo_
+- Que los bots no muestren el reverso, sino la carta que tienen
 - Son 4 cartas, puede pedir que sean más o menos
 - Una casilla de carta injugable
-- El jugador humano empiece de segundo, tercero, etc.
-- El jugador humano sea automático como una máquina
-- El máximo ya no sea 50, sino otro valor
-- As sume 11 cuando pueda en lugar de 10
+
+
 
 
 ## _Developers_
