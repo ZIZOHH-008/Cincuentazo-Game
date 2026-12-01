@@ -7,7 +7,6 @@
 
 - Excepciones marcadas, no marcadas y propias (El código ya tiene algunas, no se cual son)
 - Implementar dos hilos
-- Mínimo un patrón de diseño (Usemos Strategy: Una carpeta en models con los algoritmos, y poner en selectBotCard)
 - Implementar por lo menos 3 Clases de pruebas unitarias (unitarias, de integración, funcionales)
 
 - Javadoc
