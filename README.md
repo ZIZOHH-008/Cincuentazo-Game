@@ -1,51 +1,8 @@
-### HU-6 Final
-- Se finalizará el juego cuando solo queda un jugador en juego.
-- Declara ganador al único jugador en juego.
+##Important
+I do a mistake and the game finish when human player lose. This action is against US-6, so this branch is to another version of the game, different to the final:
 
-
-<br>
-
-
-### Later
-- Boton ayuda: Game y Welcome (Ventana de advertencia con instrucciones) - IAlertBox?
-- Color WelcomeView
-- Arreglar lo del Style.css (no lo reconoce)
-- Efectos en los bordes al pararme en las cartas y la baraja
-- Que se note que el usuario está parado en algo (UI y UX)
-
-
-- Los bots siempre tienen cartas útiles? (que los hgan mermar cuando esté sobre el 50)
-
-- Excepciones marcadas, no marcadas y propias (usar finally, cerrar conexiones)
-  - Advertencia de que ya no hay más cartas en el mazo - Posible caso de uso
-- Implementar dos hilos
-- Mínimo un patrón de diseño (**Singlenton, Facade** --- Strategy, Adapter, Builder)
-
+###Without:
+- Threads
+- Design patterns
 - Javadoc
-
-
-
-<br>
-<br>
-
-
-### Posibles preguntas
-- Más decks
-- Hallan más de cierto tipo de cartas
-- Siempre salgan las mismas cartas
-- cambiar las cartas que restan y las que suman (cambiar valores, específicamente a una carta, o en general)
-  - Que sumen lo que vale la carta
-- Que una carta en específico sume o reste de más
-- Que no muestren el reverso, sino la carta que tienen
-- Son 4 cartas, puede pedir que sean más o menos
-- Una casilla de carta injugable
-- El jugador humano empiece de segundo, tercero, etc.
-- El jugador humano sea automático como una máquina
-- El máximo ya no sea 50, sino otro valor
-- As sume 11 cuando pueda en lugar de 10
-
-
-## _Developers_
-- Brian Rodríguez - 2420014
-- Juan Manuel Parra - 2538414
-- Nicolas Martinez Mendez - 2541072
+- FinalView
