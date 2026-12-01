@@ -4,7 +4,7 @@ import java.util.ArrayList;
 
 
 
-public class Hand {
+public class Hand implements IGameLog {
     private ArrayList<Card> Cards;
     private static final int maxSize = 4;
 
@@ -19,9 +19,10 @@ public class Hand {
             Cards.add(card);
         }
         else{
-            System.out.println("Error - Can not take cards");
+            logEvent("Error - Can not take cards");
         }
     }
+
 
 
     //Consult Card on Hand
@@ -30,10 +31,12 @@ public class Hand {
     }
 
 
+
     //When player plays
-    public void removeCard(int index) {
-        Cards.remove(index);
+    public boolean removeCard(Card card) {
+        return Cards.remove(card);
     }
+
 
 
     //To have more decks if there are few cards
@@ -42,8 +45,22 @@ public class Hand {
     }
 
 
-    //I'm not sure
+
+    //Verify if exist THAT card in the Hand
+    public boolean containsCard(Card card) {
+        return Cards.contains(card);
+    }
+
+
     public boolean isFull() {
         return Cards.size() == maxSize;
+    }
+
+
+    public ArrayList<Card> removeAllCards() {
+        ArrayList<Card> removedCards = new ArrayList<>(Cards);
+        Cards.clear();
+
+        return removedCards;
     }
 }

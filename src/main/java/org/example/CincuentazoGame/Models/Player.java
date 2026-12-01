@@ -5,23 +5,25 @@ public class Player implements IGameLog {
     private String name;
     private boolean resultRound;
     private Hand hand;
+    private int botViewIndex;
 
-
-    public Player(String name){
+    //Human
+    public Player(String name) {
         this.name = name;
         this.hand = new Hand();
+        this.botViewIndex = -1;
     }
 
-    public String getName() {
-        return name;
+    //Bot
+    public Player(String name, int botViewIndex) {
+        this.name = name;
+        this.hand = new Hand();
+        this.botViewIndex = botViewIndex;
     }
 
-    public void takeTurn(){}
-
-    public boolean getResultRound(){
-        return resultRound;
+    public int getBotViewIndex() {
+        return botViewIndex;
     }
-
 
     public void addCard(Card card) {
         hand.addCard(card);
@@ -32,7 +34,14 @@ public class Player implements IGameLog {
         return hand;
     }
 
+    public String getName() {
+        return name;
+    }
 
 
+    //for later, to determinate the winner
+    public boolean getResultRound(){
+        return resultRound;
+    }
 
 }

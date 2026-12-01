@@ -1,12 +1,10 @@
 package org.example.CincuentazoGame.Controllers;
 
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
 import org.example.CincuentazoGame.Models.*;
+import org.example.CincuentazoGame.Views.GameView;
 
 import java.io.IOException;
 
@@ -18,7 +16,7 @@ public class WelcomeController implements IGameLog {
     @FXML private Button players2Button;
     @FXML private Button players3Button;
     @FXML private Button players4Button;
-    @FXML private Button rulesButtonWelcome;
+    @FXML private Button rulesButtonWelcome; //PlayersButton are unnecesary, this one too. Only to have the names
     @FXML private Button startGameButton;
 
     private int selectedPlayerCount = 0;
@@ -58,23 +56,12 @@ public class WelcomeController implements IGameLog {
         }
 
         try {
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/org/example/CincuentazoGame/GameView.fxml")
-            );
-
-            Parent root = loader.load(); //Build Elements of FXML
-
-            GameController gameController = loader.getController(); //Get Controller of FXML
-            gameController. setGame(game); //instance of "game" passes to GameController (game has players vector)
-            //Executes "game.dealInitialCards()" and put the first card on the table
-
-            Stage gameStage = new Stage();
-            gameStage.setScene(new Scene(root));
-            gameStage.show();   //Create Windows
-            gameStage.setResizable(false);
+            GameView gameView = new GameView();
+            gameView.startNewGame(game);
+            gameView.show();
 
             Stage currentStage = (Stage) startGameButton.getScene().getWindow();
-            currentStage.close();   //Close WelcomeView
+            currentStage.close();
 
             logEvent("Starting game");
 
@@ -85,20 +72,21 @@ public class WelcomeController implements IGameLog {
 
 
 
-
     private void createPlayers() {
         game.getPlayers().clear();
 
-        game.addPlayer((new Player("Human")));
+        Player human = new Player("Human");
+
+        game.addPlayer(human);
+        game.setHumanPlayer(human);
 
         for (int i = 1; i < selectedPlayerCount; i++) {
-            game.addPlayer(new Player("Bot " + i));
+            Player bot = new Player("Bot " + i, i - 1);
+            game.addPlayer(bot);
         }
 
         logEvent("Players created");
     }
-
-
 
 
 

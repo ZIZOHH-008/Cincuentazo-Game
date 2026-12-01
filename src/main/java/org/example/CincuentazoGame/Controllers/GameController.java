@@ -1,21 +1,28 @@
 package org.example.CincuentazoGame.Controllers;
 
+import javafx.animation.PauseTransition;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.HBox;
-import org.example.CincuentazoGame.Models.Game;
-import org.example.CincuentazoGame.Models.Hand;
-import org.example.CincuentazoGame.Views.CardImage;
+import javafx.scene.layout.VBox;
+import javafx.util.Duration;
+import org.example.CincuentazoGame.Models.*;
+import org.example.CincuentazoGame.Views.FinalView;
+import org.example.CincuentazoGame.Views.GameView;
 
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Random;
 
 
 public class GameController {
-    @FXML private HBox boxBot1Status;
-    @FXML private HBox boxBot2Status;
-    @FXML private HBox boxBot3Status;
+    @FXML private VBox boxBot1Status;
+    @FXML private VBox boxBot2Status;
+    @FXML private VBox boxBot3Status;
 
     @FXML private Button button1Card;
     @FXML private Button button2Card;
@@ -32,17 +39,12 @@ public class GameController {
     @FXML private ImageView image3Card;
     @FXML private ImageView image4Card;
     @FXML private ImageView imageLastCard;
-    @FXML private ImageView imageDeck; //I think we're never going to use this
 
     @FXML private Button exitButton;
     @FXML private Button helpButtom;
 
     @FXML private Label labelSum;
     @FXML private Label labelTurn;
-
-    @FXML private Label labelBot1;
-    @FXML private Label labelBot2;
-    @FXML private Label labelBot3;
 
     @FXML private TextField numberCardsDeck;
     @FXML private TextField selectedCardField;
@@ -51,72 +53,340 @@ public class GameController {
 
 
     private Game game;
+    private Card selectedCard;
+    private Random random = new Random();
+    private boolean cardPlayed = false;
+    private GameView gameView;
+    private final AlertBox alertBox = new AlertBox();
+    private PauseTransition botDelay;
+    private boolean gameFinished = false;
 
 
 
+    @FXML
+    private void initialize() {
+        button1Card.setOnAction(event -> selectCard(0));
+        button2Card.setOnAction(event -> selectCard(1));
+        button3Card.setOnAction(event -> selectCard(2));
+        button4Card.setOnAction(event -> selectCard(3));
 
-    public void startNewGame(){
-
+        playCardButton.setOnAction(event -> playSelectedCard());
+        buttonDeck.setOnAction(event -> takeCard());
+        exitButton.setOnAction(event -> exitGame());
     }
-
-
 
     public void setGame(Game game) {
+        gameFinished = false;
         this.game = game;
-        updateBotsVisibility();
+
         game.dealInitialCards();
+        gameView.updateDeckCounter(game, numberCardsDeck);
 
-        updateInitPlayerCards();
-        updateLastCardTable();
-        updateBotsNames();
-        updateTableSum();
+        gameView.updateTurnLabel(game);
+        gameView.updateGameView(game);
+        gameView.updateBotVisibility(game.getPlayers().size());
 
+        startNextTurn();
+    }
+
+    //Connect Controller to the view to avoid creating another window
+    public void setGameView(GameView gameView) {
+        this.gameView = gameView;
     }
 
 
 
-    private void updateInitPlayerCards() {
-        Hand hand = game.getHumanPlayer().getHand();
-        image1Card.setImage(CardImage.getCardImage(hand.getCard(0)));
-        image2Card.setImage(CardImage.getCardImage(hand.getCard(1)));
-        image3Card.setImage(CardImage.getCardImage(hand.getCard(2)));
-        image4Card.setImage(CardImage.getCardImage(hand.getCard(3)));
+    private void selectCard(int cardIndex) {
+        if (game == null || cardPlayed) {
+            return;
+        }
 
+        Player player = game.getHumanPlayer();
+        if (game.getCurrentPlayer() != player) {
+            return;
+        }
+
+        Hand hand = player.getHand();
+        if (cardIndex >= hand.getSize()) {
+            return;
+        }
+
+        Card card = hand.getCard(cardIndex);
+
+        if (!game.getPlayableCards(player).contains(card)) {
+            alertBox.showInformationBox(
+                    "Invalid card",
+                    "You can not play this card",
+                    "You can not select this card because it would exceed 50"
+            );
+            return;
+        }
+
+        selectedCard = hand.getCard(cardIndex);
+
+        int aceValue = 10;
+        if (selectedCard.getLetterNumber().equals("A")) {
+            if (game.getTableSum() + 10 > 50) {
+                aceValue = 1;
+            }
+        }
+        int cardValue = game.getCardValue(selectedCard, aceValue);
+
+        selectedCardField.setText(String.valueOf(cardValue));
     }
 
-    private void updateLastCardTable() {
-        imageLastCard.setImage(
-                CardImage.getCardImage(game.getTableCard())
+    private void playSelectedCard() {
+        if (game == null || selectedCard == null || cardPlayed) {
+            return;
+        }
+
+        Player player = game.getCurrentPlayer();
+
+        int aceValue = 1;
+        if (selectedCard.getLetterNumber().equals("A")) {
+            aceValue = game.getAceValue();
+        }
+
+        boolean played = game.playCard(player, selectedCard, aceValue);
+
+        if (!played) {
+            return;
+        }
+
+        cardPlayed = true;
+
+        selectedCard = null;
+        selectedCardField.clear();
+
+        gameView.updateGameView(game);
+    }
+
+
+
+    private void startNextTurn() {
+        if (game == null) {
+            return;
+        }
+
+        if (!game.isRoundActive()) {
+            finishGame();
+            return;
+        }
+
+        Player currentPlayer = game.getCurrentPlayer();
+
+        if (game.getPlayableCards(currentPlayer).isEmpty()) {
+            boolean eliminated = game.checkPlayerElimination(currentPlayer);
+
+            if (eliminated) {
+                if (currentPlayer == game.getHumanPlayer()) {
+                    gameView.hideHumanCards();
+
+                    Platform.runLater(() -> {
+                        alertBox.showInformationBox(
+                                "Player eliminated",
+                                "You have been eliminated!",
+                                "The bots will continue playing until a winner is determined."
+                        );
+                    });
+                } else {
+                    gameView.hideBotPlayer(currentPlayer.getBotViewIndex());
+                }
+
+                gameView.updateDeckCounter(game, numberCardsDeck);
+                gameView.updateGameView(game);
+
+                if (!game.isRoundActive()) {
+                    finishGame();
+                    return;
+                }
+
+                startNextTurn();
+                return;
+            }
+        }
+
+        if (currentPlayer == game.getHumanPlayer()) {
+            return;
+        }
+
+        startBotTurn();
+    }
+
+    private void takeCard() {
+        if (game == null || !cardPlayed) {
+            return;
+        }
+
+        Player player = game.getCurrentPlayer();
+
+        if (player != game.getHumanPlayer()) {
+            return;
+        }
+
+        boolean drawn = game.drawCard(player);
+
+        if (!drawn) {
+            return;
+        }
+        gameView.updateDeckCounter(game, numberCardsDeck);
+
+        cardPlayed = false;
+        gameView.updateGameView(game);
+        game.advanceTurn();
+        gameView.updateTurnLabel(game);
+        startNextTurn();
+    }
+
+
+
+    private void startBotTurn() {
+        Player currentPlayer = game.getCurrentPlayer();
+
+        if (currentPlayer == game.getHumanPlayer()) {
+            return;
+        }
+
+        int botIndex = currentPlayer.getBotViewIndex();
+
+        PauseTransition delay = new PauseTransition(
+                Duration.millis(getRandomDelay())
         );
 
+        delay.setOnFinished(event -> playBotCard(botIndex));
+        delay.play();
     }
 
-    private void updateBotsVisibility() {
+    private void playBotCard(int botIndex) {
+        Player bot = game.getCurrentPlayer();
 
-        boxBot1Status.setVisible(true);
-        boxBot1Status.setManaged(true);
+        ArrayList<Card> playableCards = game.getPlayableCards(bot);
 
-        boxBot2Status.setVisible(game.getPlayers().size() >= 3);
-        boxBot2Status.setManaged(game.getPlayers().size() >= 3);
-
-        boxBot3Status.setVisible(game.getPlayers().size() >= 4);
-        boxBot3Status.setManaged(game.getPlayers().size() >= 4);
-    }
-
-    private void updateBotsNames() {
-
-        labelBot1.setText(game.getPlayers().get(1).getName());
-
-        if (game.getPlayers().size() >= 3) {
-            labelBot2.setText(game.getPlayers().get(2).getName());
+        if (playableCards.isEmpty()) {
+            startNextTurn();
+            return;
         }
 
-        if (game.getPlayers().size() >= 4) {
-            labelBot3.setText(game.getPlayers().get(3).getName());
+        int cardIndex = random.nextInt(playableCards.size());
+        Card selectedCard = playableCards.get(cardIndex);
+
+        int aceValue = 10;
+        if (selectedCard.getLetterNumber().equals("A")) {
+            aceValue = game.getAceValue();
+        }
+
+        boolean played = game.playCard(bot, selectedCard, aceValue);
+
+        if (!played) {
+            return;
+        }
+
+        gameView.hideBotCard(botIndex);
+        gameView.updateTable(game);
+
+        takeBotCard(botIndex);
+    }
+
+    private void takeBotCard(int botIndex) {
+        botDelay = new PauseTransition(
+                Duration.millis(getRandomDelay())
+        );
+
+        botDelay.setOnFinished(event -> {
+            Player bot = game.getCurrentPlayer();
+
+            boolean drawn = game.drawCard(bot);
+
+            if (!drawn) {
+                return;
+            }
+            gameView.updateDeckCounter(game, numberCardsDeck);
+
+            gameView.showBotCard(botIndex);
+            game.advanceTurn();
+            gameView.updateTurnLabel(game);
+            startNextTurn();
+        });
+
+        botDelay.play();
+    }
+
+    private double getRandomDelay() {
+        return 2000 + random.nextInt(2001);
+    }
+
+
+    //To deleted that data leak
+    public void stopBotTurn() {
+        if (botDelay != null) {
+            botDelay.stop();
+            botDelay = null;
         }
     }
 
-    private void updateTableSum() {
-        labelSum.setText(String.valueOf(game.getTableSum()));
+
+    private void finishGame() {
+        if (gameFinished) {
+            return;
+        }
+
+        gameFinished = true;
+        stopBotTurn();
+
+        Player winner = game.detWinner();
+
+        if (winner == null) {
+            return;
+        }
+
+        boolean humanWon = (winner == game.getHumanPlayer());
+        String winnerName = winner.getName();
+
+        PauseTransition delay = new PauseTransition(
+                Duration.seconds(3)
+        );
+
+        delay.setOnFinished(event -> {
+            try {
+                FinalView finalView = new FinalView(winnerName, humanWon);
+
+                gameView.close();
+                finalView.show();
+
+            } catch (IOException exception) {
+                exception.printStackTrace();
+            }
+        });
+
+        delay.play();
+    }
+
+
+    public void exitGame() {
+        stopBotTurn();
+        gameView.exitGame();
+    }
+
+
+
+
+
+    //Getters of the elements (avoid another constructor in GameView)
+    public ImageView getImageLastCard() {
+        return imageLastCard;
+    }
+    public ImageView[] getCardImages() {
+        return new ImageView[] {image1Card, image2Card, image3Card, image4Card};
+    }
+    public Label getLabelSum() {
+        return labelSum;
+    }
+    public Label getLabelTurn() {
+        return labelTurn;
+    }
+    public Node[] getBotStatusBoxes() {
+        return new Node[] {boxBot1Status, boxBot2Status, boxBot3Status};}
+    public ImageView[] getBotCards() {
+        return new ImageView[] {cardBot1, cardBot2, cardBot3};
     }
 }
