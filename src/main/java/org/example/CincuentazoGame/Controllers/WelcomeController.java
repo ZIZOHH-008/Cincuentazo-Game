@@ -51,6 +51,7 @@ public class WelcomeController implements IGameLog {
             return;
         }
 
+        //marked exception
         try {
             GameView gameView = new GameView();
             gameView.startNewGame(game);

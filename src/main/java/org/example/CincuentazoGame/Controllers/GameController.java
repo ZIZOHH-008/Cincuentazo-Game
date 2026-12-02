@@ -58,7 +58,6 @@ public class GameController {
     private boolean cardPlayed = false;
     private GameView gameView;
     private final AlertBox alertBox = new AlertBox();
-    private boolean gameFinished = false;
 
     //We're ussing several delays
     private PauseTransition botTurnDelay;
@@ -81,7 +80,7 @@ public class GameController {
     }
 
     public void setGame(Game game) {
-        gameFinished = false;
+        game.setGameFinished(false);
         this.game = game;
 
         game.dealInitialCards();
@@ -170,7 +169,7 @@ public class GameController {
 
     private void startNextTurn() {
         //Avoid a continuing when the game has finished
-        if (exiting || gameFinished || game == null) {
+        if (exiting || game.isGameFinished() || game == null) {
             return;
         }
 
@@ -248,7 +247,7 @@ public class GameController {
 
     private void startBotTurn() {
         //Avoid a continuing when the game has finished
-        if (exiting || gameFinished) {
+        if (exiting || game.isGameFinished()) {
             return;
         }
 
@@ -274,7 +273,7 @@ public class GameController {
 
     private void playBotCard(int botIndex) {
         //Avoid a continuing when the game has finished
-        if (exiting || gameFinished) {
+        if (exiting || game.isGameFinished()) {
             return;
         }
 
@@ -309,7 +308,7 @@ public class GameController {
 
     private void takeBotCard(int botIndex) {
         //Avoid a continuing when the game has finished
-        if (exiting || gameFinished) {
+        if (exiting || game.isGameFinished()) {
             return;
         }
 
@@ -320,7 +319,7 @@ public class GameController {
         botDrawDelay.setOnFinished(event -> {
             botDrawDelay = null;
 
-            if (exiting || gameFinished) {
+            if (exiting || game.isGameFinished()) {
                 return;
             }
 
@@ -370,11 +369,11 @@ public class GameController {
 
     private void finishGame() {
         //prevent from ending the game more than once
-        if (gameFinished || exiting) {
+        if (game.isGameFinished() || exiting) {
             return;
         }
 
-        gameFinished = true;
+        game.setGameFinished(true);
         stopBotTurn();
 
         Player winner = game.detWinner();
@@ -395,6 +394,7 @@ public class GameController {
                 return;
             }
 
+            //marked exception
             try {
                 FinalView finalView = new FinalView(winnerName, humanWon);
 
