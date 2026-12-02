@@ -14,6 +14,7 @@ import org.example.CincuentazoGame.Models.*;
 import org.example.CincuentazoGame.Views.FinalView;
 import org.example.CincuentazoGame.Views.GameView;
 import org.example.CincuentazoGame.Threads.BotTurnThread;
+import org.example.CincuentazoGame.Threads.GameTimerThread;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -61,6 +62,7 @@ public class GameController {
     private final AlertBox alertBox = new AlertBox();
 
     private BotTurnThread botTurnThread;
+    private GameTimerThread timerThread;
     private PauseTransition finishGameDelay;
     private boolean exiting;
 
@@ -89,6 +91,7 @@ public class GameController {
         gameView.updateGameView(game);
         gameView.updateBotVisibility(game.getPlayers().size());
 
+        startTimer();
         startNextTurn();
     }
 
@@ -337,8 +340,25 @@ public class GameController {
     }
 
 
-    //Cancels the bot thread and the final-screen delay
+    //Second thread: counts the seconds of the game
+    private void startTimer() {
+        stopTimer();
+        timerThread = new GameTimerThread(seconds -> gameView.updateTimer(seconds));
+        timerThread.start();
+    }
+
+    private void stopTimer() {
+        if (timerThread != null) {
+            timerThread.cancel();
+            timerThread = null;
+        }
+    }
+
+
+    //Cancels the threads and the final-screen delay
     public void stopBotTurn() {
+        stopTimer();
+
         if (botTurnThread != null) {
             botTurnThread.cancel();
             botTurnThread = null;

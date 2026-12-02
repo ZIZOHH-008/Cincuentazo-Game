@@ -155,6 +155,9 @@ public class GameView extends Stage {
         }
     }
 
+    public void updateTimer(int seconds) {
+        setTitle(String.format("Cincuentazo - %02d:%02d", seconds / 60, seconds % 60));
+    }
 
 
     public void exitGame() {
