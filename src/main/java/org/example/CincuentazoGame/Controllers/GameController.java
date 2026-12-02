@@ -13,6 +13,7 @@ import javafx.util.Duration;
 import org.example.CincuentazoGame.Models.*;
 import org.example.CincuentazoGame.Views.FinalView;
 import org.example.CincuentazoGame.Views.GameView;
+import org.example.CincuentazoGame.Threads.BotTurnThread;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -59,9 +60,7 @@ public class GameController {
     private GameView gameView;
     private final AlertBox alertBox = new AlertBox();
 
-    //We're ussing several delays
-    private PauseTransition botTurnDelay;
-    private PauseTransition botDrawDelay;
+    private BotTurnThread botTurnThread;
     private PauseTransition finishGameDelay;
     private boolean exiting;
 
@@ -259,16 +258,11 @@ public class GameController {
 
         int botIndex = currentPlayer.getBotViewIndex();
 
-        botTurnDelay = new PauseTransition(
-                Duration.millis(getRandomDelay())
-        );
-
-        botTurnDelay.setOnFinished(event -> {
-            botTurnDelay = null;
+        botTurnThread = new BotTurnThread(getRandomDelay(), () -> {
+            botTurnThread = null;
             playBotCard(botIndex);
         });
-
-        botTurnDelay.play();
+        botTurnThread.start();
     }
 
     private void playBotCard(int botIndex) {
@@ -312,12 +306,8 @@ public class GameController {
             return;
         }
 
-        botDrawDelay = new PauseTransition(
-                Duration.millis(getRandomDelay())
-        );
-
-        botDrawDelay.setOnFinished(event -> {
-            botDrawDelay = null;
+        botTurnThread = new BotTurnThread(getRandomDelay(), () -> {
+            botTurnThread = null;
 
             if (exiting || game.isGameFinished()) {
                 return;
@@ -339,25 +329,19 @@ public class GameController {
 
             startNextTurn();
         });
-
-        botDrawDelay.play();
+        botTurnThread.start();
     }
 
-    private double getRandomDelay() {
+    private int getRandomDelay() {
         return 2000 + random.nextInt(2001);
     }
 
 
-    //To deleted that data leak
+    //Cancels the bot thread and the final-screen delay
     public void stopBotTurn() {
-        if (botTurnDelay != null) { //if exist
-            botTurnDelay.stop();  //cancel the move of the bot
-            botTurnDelay = null; //deleted the reference
-        }
-
-        if (botDrawDelay != null) {
-            botDrawDelay.stop();
-            botDrawDelay = null;
+        if (botTurnThread != null) {
+            botTurnThread.cancel();
+            botTurnThread = null;
         }
 
         if (finishGameDelay != null) {
