@@ -1,13 +1,8 @@
 ### Later
-- Boton ayuda: Game y Welcome (con showInformation de AlertBox, mismo método para ambos casos)
-- FinalView fxml (solo es diseño, la funcionalidad está hecha)
-
-- Color WelcomeView ¿?
-- Efectos en los bordes al pararme en las cartas y la baraja (notar al usuario está parado en algo (UI y UX))
-
-- Excepciones marcadas, no marcadas y propias (El código ya tiene algunas, no se cual son)
-- Implementar dos hilos
 - Implementar por lo menos 3 Clases de pruebas unitarias (unitarias, de integración, funcionales)
+
+- Efectos en los bordes al pararme en las cartas y la baraja (notar al usuario está parado en algo (UI y UX))
+- Implementar dos hilos
 
 - Javadoc
 
@@ -27,6 +22,7 @@ _Probablemente_
 - Que una carta en específico sume o reste de más
 - El jugador humano empiece de segundo, tercero, que no sea rotativo, que sea en contra de las manecillas
 - El jugador humano sea automático como una máquina
+- Pasar la excepción a otro tipo
 
 
 _Fácil, no creo_
@@ -48,3 +44,12 @@ _No creo_
 - Brian Rodríguez - 2420014
 - Juan Manuel Parra - 2538414
 - Nicolas Martinez Mendez - 2541072
+
+
+## Ubicación Excepciones
+- All 3 controllers have an IOException (checked exception) because it inherits from Exception
+- All 3 controller views have a checked exception
+- The exitGame method in GameView also has a checked exception
+- In CardImage, the getCardImage method has 2 unchecked exceptions
+- In Game, the playCard method has 1 unchecked exception
+- DeckException is a custom exception created for Deck, specifically in the dealCard() method

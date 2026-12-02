@@ -40,7 +40,7 @@ public class Deck implements IGameLog {
     //Gets position 0, deletes it, and returns it
     public Card dealCard() {
         if (Cards.isEmpty()) {
-            return null;
+            throw new DeckException("Cannot deal a card: the deck is empty.");
         }
         return Cards.remove(0);
     }

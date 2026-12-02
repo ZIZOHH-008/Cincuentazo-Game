@@ -27,6 +27,7 @@ public class FinalController {
 
     @FXML
     private void exitGame() {
+        //marked exception
         try {
             new WelcomeView().start(new Stage());
 

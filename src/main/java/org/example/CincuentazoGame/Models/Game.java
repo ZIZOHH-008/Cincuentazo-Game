@@ -14,6 +14,7 @@ public class Game implements IGameLog {
     public int tableSum = 0;
     private ArrayList<Card> tableCards = new ArrayList<>(); //To save the cards that have been played
     private Player humanPlayer;
+    private boolean gameFinished = false;
 
 
     public Game() {
@@ -23,6 +24,13 @@ public class Game implements IGameLog {
 
 
     public boolean playCard(Player player, Card card, int aceValue) {
+
+        if (gameFinished) {
+            throw new IllegalStateException(
+                    "Cannot play a card because the game has finished."
+            );
+        }
+
         if (!player.getHand().containsCard(card)) {
             return false;
         }
@@ -45,14 +53,13 @@ public class Game implements IGameLog {
         tableCard = card;
         tableCards.add(card);
 
-
-        //To see on the console
         Player currentPlayer = getCurrentPlayer();
+
         if (currentPlayer == getHumanPlayer()) {
             logEvent("Human played " + card.getLetterNumber());
         } else {
             int botNumber = getPlayers().indexOf(currentPlayer);
-            logEvent("Bot " + (botNumber) + " played " + card.getLetterNumber());
+            logEvent("Bot " + botNumber + " played " + card.getLetterNumber());
         }
 
         return true;
@@ -215,25 +222,22 @@ public class Game implements IGameLog {
             return false;
         }
 
-        //Recycle cards
+        // Recycle cards
         if (deck.remainCards() == 0) {
             recycleTableCards();
         }
+
         Card card = deck.dealCard();
-
-        if (card == null) {
-            return false;
-        }
-
 
         player.addCard(card);
 
         Player currentPlayer = getCurrentPlayer();
+
         if (currentPlayer == getHumanPlayer()) {
-            logEvent("Human drew a card ");
+            logEvent("Human drew a card");
         } else {
             int botNumber = getPlayers().indexOf(currentPlayer);
-            logEvent("Bot " + (botNumber) + " drew a card");
+            logEvent("Bot " + botNumber + " drew a card");
         }
 
         return true;
@@ -276,8 +280,13 @@ public class Game implements IGameLog {
         return players.get(0);
     }
 
-    public boolean hasWinner() {
-        return detWinner() != null;
+
+    public boolean isGameFinished() {
+        return gameFinished;
+    }
+
+    public void setGameFinished(boolean gameFinished) {
+        this.gameFinished = gameFinished;
     }
 
 };
