@@ -58,8 +58,13 @@ public class GameController {
     private boolean cardPlayed = false;
     private GameView gameView;
     private final AlertBox alertBox = new AlertBox();
-    private PauseTransition botDelay;
     private boolean gameFinished = false;
+
+    //We're ussing several delays
+    private PauseTransition botTurnDelay;
+    private PauseTransition botDrawDelay;
+    private PauseTransition finishGameDelay;
+    private boolean exiting;
 
 
 
@@ -164,7 +169,8 @@ public class GameController {
 
 
     private void startNextTurn() {
-        if (game == null) {
+        //Avoid a continuing when the game has finished
+        if (exiting || gameFinished || game == null) {
             return;
         }
 
@@ -241,6 +247,11 @@ public class GameController {
 
 
     private void startBotTurn() {
+        //Avoid a continuing when the game has finished
+        if (exiting || gameFinished) {
+            return;
+        }
+
         Player currentPlayer = game.getCurrentPlayer();
 
         if (currentPlayer == game.getHumanPlayer()) {
@@ -249,15 +260,24 @@ public class GameController {
 
         int botIndex = currentPlayer.getBotViewIndex();
 
-        PauseTransition delay = new PauseTransition(
+        botTurnDelay = new PauseTransition(
                 Duration.millis(getRandomDelay())
         );
 
-        delay.setOnFinished(event -> playBotCard(botIndex));
-        delay.play();
+        botTurnDelay.setOnFinished(event -> {
+            botTurnDelay = null;
+            playBotCard(botIndex);
+        });
+
+        botTurnDelay.play();
     }
 
     private void playBotCard(int botIndex) {
+        //Avoid a continuing when the game has finished
+        if (exiting || gameFinished) {
+            return;
+        }
+
         Player bot = game.getCurrentPlayer();
 
         ArrayList<Card> playableCards = game.getPlayableCards(bot);
@@ -288,11 +308,22 @@ public class GameController {
     }
 
     private void takeBotCard(int botIndex) {
-        botDelay = new PauseTransition(
+        //Avoid a continuing when the game has finished
+        if (exiting || gameFinished) {
+            return;
+        }
+
+        botDrawDelay = new PauseTransition(
                 Duration.millis(getRandomDelay())
         );
 
-        botDelay.setOnFinished(event -> {
+        botDrawDelay.setOnFinished(event -> {
+            botDrawDelay = null;
+
+            if (exiting || gameFinished) {
+                return;
+            }
+
             Player bot = game.getCurrentPlayer();
 
             boolean drawn = game.drawCard(bot);
@@ -300,15 +331,17 @@ public class GameController {
             if (!drawn) {
                 return;
             }
-            gameView.updateDeckCounter(game, numberCardsDeck);
 
+            gameView.updateDeckCounter(game, numberCardsDeck);
             gameView.showBotCard(botIndex);
+
             game.advanceTurn();
             gameView.updateTurnLabel(game);
+
             startNextTurn();
         });
 
-        botDelay.play();
+        botDrawDelay.play();
     }
 
     private double getRandomDelay() {
@@ -318,15 +351,26 @@ public class GameController {
 
     //To deleted that data leak
     public void stopBotTurn() {
-        if (botDelay != null) {
-            botDelay.stop();
-            botDelay = null;
+        if (botTurnDelay != null) { //if exist
+            botTurnDelay.stop();  //cancel the move of the bot
+            botTurnDelay = null; //deleted the reference
+        }
+
+        if (botDrawDelay != null) {
+            botDrawDelay.stop();
+            botDrawDelay = null;
+        }
+
+        if (finishGameDelay != null) {
+            finishGameDelay.stop();
+            finishGameDelay = null;
         }
     }
 
 
     private void finishGame() {
-        if (gameFinished) {
+        //prevent from ending the game more than once
+        if (gameFinished || exiting) {
             return;
         }
 
@@ -342,11 +386,15 @@ public class GameController {
         boolean humanWon = (winner == game.getHumanPlayer());
         String winnerName = winner.getName();
 
-        PauseTransition delay = new PauseTransition(
-                Duration.seconds(3)
-        );
+        finishGameDelay = new PauseTransition(Duration.seconds(3));
 
-        delay.setOnFinished(event -> {
+        finishGameDelay.setOnFinished(event -> {
+            finishGameDelay = null;
+
+            if (exiting) {
+                return;
+            }
+
             try {
                 FinalView finalView = new FinalView(winnerName, humanWon);
 
@@ -358,13 +406,23 @@ public class GameController {
             }
         });
 
-        delay.play();
+        finishGameDelay.play();
     }
 
 
     public void exitGame() {
+        if (exiting) {
+            return;
+        }
+        exiting = true;
         stopBotTurn();
+
         gameView.exitGame();
+    }
+
+
+    public void instructions() {
+        alertBox.showInstructions();
     }
 
 

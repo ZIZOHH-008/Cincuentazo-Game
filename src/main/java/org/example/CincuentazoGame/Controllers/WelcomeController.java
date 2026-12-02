@@ -13,10 +13,6 @@ import java.io.IOException;
 
 
 public class WelcomeController implements IGameLog {
-    @FXML private Button players2Button;
-    @FXML private Button players3Button;
-    @FXML private Button players4Button;
-    @FXML private Button rulesButtonWelcome; //PlayersButton are unnecesary, this one too. Only to have the names
     @FXML private Button startGameButton;
 
     private int selectedPlayerCount = 0;
@@ -86,6 +82,13 @@ public class WelcomeController implements IGameLog {
         }
 
         logEvent("Players created");
+    }
+
+
+
+    @FXML
+    public void instructions() {
+        alertBox.showInstructions();
     }
 
 

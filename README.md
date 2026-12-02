@@ -1,13 +1,9 @@
 ### Later
-- Boton ayuda: Game y Welcome (con showInformation de AlertBox, mismo método para ambos casos)
-- FinalView fxml (solo es diseño, la funcionalidad está hecha)
-
-- Color WelcomeView ¿?
-- Efectos en los bordes al pararme en las cartas y la baraja (notar al usuario está parado en algo (UI y UX))
-
 - Excepciones marcadas, no marcadas y propias (El código ya tiene algunas, no se cual son)
-- Implementar dos hilos
 - Implementar por lo menos 3 Clases de pruebas unitarias (unitarias, de integración, funcionales)
+
+- Efectos en los bordes al pararme en las cartas y la baraja (notar al usuario está parado en algo (UI y UX))
+- Implementar dos hilos
 
 - Javadoc
 
