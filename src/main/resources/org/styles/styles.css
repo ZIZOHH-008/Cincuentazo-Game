@@ -16,3 +16,8 @@
 .card-button:armed {
     -fx-opacity: 0.60;
 }
+.card-button.selected-card,
+.card-button.selected-card:hover {
+    -fx-opacity: 1.0;
+    -fx-effect: dropshadow(gaussian, rgba(255, 215, 0, 0.95), 18, 0.6, 0, 0);
+}

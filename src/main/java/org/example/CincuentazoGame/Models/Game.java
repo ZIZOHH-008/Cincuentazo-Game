@@ -53,14 +53,7 @@ public class Game implements IGameLog {
         tableCard = card;
         tableCards.add(card);
 
-        Player currentPlayer = getCurrentPlayer();
-
-        if (currentPlayer == getHumanPlayer()) {
-            logEvent("Human played " + card.getLetterNumber());
-        } else {
-            int botNumber = getPlayers().indexOf(currentPlayer);
-            logEvent("Bot " + botNumber + " played " + card.getLetterNumber());
-        }
+        logEvent(player.getName() + " played " + card.getLetterNumber());
 
         return true;
     }
@@ -231,14 +224,7 @@ public class Game implements IGameLog {
 
         player.addCard(card);
 
-        Player currentPlayer = getCurrentPlayer();
-
-        if (currentPlayer == getHumanPlayer()) {
-            logEvent("Human drew a card");
-        } else {
-            int botNumber = getPlayers().indexOf(currentPlayer);
-            logEvent("Bot " + botNumber + " drew a card");
-        }
+        logEvent(player.getName() + " drew a card");
 
         return true;
     }
@@ -289,4 +275,4 @@ public class Game implements IGameLog {
         this.gameFinished = gameFinished;
     }
 
-};
+}

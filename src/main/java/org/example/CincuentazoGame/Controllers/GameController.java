@@ -139,6 +139,22 @@ public class GameController {
         int cardValue = game.getCardValue(selectedCard, aceValue);
 
         selectedCardField.setText(String.valueOf(cardValue));
+        highlightSelectedCard(cardIndex);
+    }
+
+    private Button[] getCardButtons() {
+        return new Button[] {button1Card, button2Card, button3Card, button4Card};
+    }
+
+    private void highlightSelectedCard(int cardIndex) {
+        clearSelectedHighlight();
+        getCardButtons()[cardIndex].getStyleClass().add("selected-card");
+    }
+
+    private void clearSelectedHighlight() {
+        for (Button button : getCardButtons()) {
+            button.getStyleClass().remove("selected-card");
+        }
     }
 
     private void playSelectedCard() {
@@ -163,6 +179,7 @@ public class GameController {
 
         selectedCard = null;
         selectedCardField.clear();
+        clearSelectedHighlight();
 
         gameView.updateGameView(game);
     }
@@ -171,7 +188,7 @@ public class GameController {
 
     private void startNextTurn() {
         //Avoid a continuing when the game has finished
-        if (exiting || game.isGameFinished() || game == null) {
+        if (game == null || exiting || game.isGameFinished()) {
             return;
         }
 
