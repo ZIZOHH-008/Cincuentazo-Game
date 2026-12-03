@@ -1,19 +1,3 @@
-### Later
-- Implementar por lo menos 3 Clases de pruebas unitarias (unitarias, de integración, funcionales)
-
-- Efectos en los bordes al pararme en las cartas y la baraja (notar al usuario está parado en algo (UI y UX))
-- Implementar dos hilos
-
-- Javadoc
-
-
-
-<br>
-<br>
-
-
-
-
 ### Posibles preguntas
 _Probablemente_
 - As sume 11 cuando pueda, en lugar de 10
