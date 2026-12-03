@@ -15,7 +15,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="689.0" prefWidth="1060.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.CincuentazoGame.Controllers.GameController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="689.0" prefWidth="1060.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.CincuentazoGame.Controllers.GameController" stylesheets="@../../styles/styles.css">
    <children>
       <ImageView fitHeight="689.0" fitWidth="1114.0" pickOnBounds="true" preserveRatio="true">
          <image>
@@ -31,7 +31,7 @@
          <children>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                <children>
-                  <Button fx:id="buttonDeck" mnemonicParsing="false" prefHeight="57.0" prefWidth="94.0" style="-fx-background-color: transparent;                         -fx-border-color: transparent;                         -fx-background-insets: 0;                         -fx-border-insets: 0;                         -fx-padding: 0;                         -fx-effect: none;                          -fx-cursor: hand;" styleClass="card-button" stylesheets="@../styles/styles.css">
+                  <Button fx:id="buttonDeck" mnemonicParsing="false" prefHeight="57.0" prefWidth="94.0" styleClass="card-button">
                      <graphic>
                         <ImageView fx:id="imageDeck" fitHeight="151.0" fitWidth="169.0" pickOnBounds="true" preserveRatio="true">
                            <image>
@@ -98,7 +98,7 @@
                   <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                </rowConstraints>
                <children>
-                  <Button fx:id="button1Card" mnemonicParsing="false" prefHeight="57.0" prefWidth="94.0" style="-fx-background-color: transparent;                         -fx-border-color: transparent;                         -fx-background-insets: 0;                         -fx-border-insets: 0;                         -fx-padding: 0;                         -fx-effect: none;                          -fx-cursor: hand;" styleClass="card-button" stylesheets="@../styles/styles.css">
+                  <Button fx:id="button1Card" mnemonicParsing="false" prefHeight="57.0" prefWidth="94.0" styleClass="card-button">
                      <graphic>
                         <ImageView fx:id="image1Card" fitHeight="102.0" fitWidth="107.0" pickOnBounds="true" preserveRatio="true">
                            <image>
@@ -107,7 +107,7 @@
                         </ImageView>
                      </graphic>
                   </Button>
-                  <Button fx:id="button3Card" mnemonicParsing="false" prefHeight="57.0" prefWidth="94.0" style="-fx-background-color: transparent;                         -fx-border-color: transparent;                         -fx-background-insets: 0;                         -fx-border-insets: 0;                         -fx-padding: 0;                         -fx-effect: none;                          -fx-cursor: hand;" styleClass="card-button" stylesheets="@../styles/styles.css" GridPane.columnIndex="2">
+                  <Button fx:id="button3Card" mnemonicParsing="false" prefHeight="57.0" prefWidth="94.0" styleClass="card-button" GridPane.columnIndex="2">
                      <graphic>
                         <ImageView fx:id="image3Card" fitHeight="102.0" fitWidth="107.0" pickOnBounds="true" preserveRatio="true">
                            <image>
@@ -116,7 +116,7 @@
                         </ImageView>
                      </graphic>
                   </Button>
-                  <Button fx:id="button2Card" mnemonicParsing="false" prefHeight="57.0" prefWidth="94.0" style="-fx-background-color: transparent;                         -fx-border-color: transparent;                         -fx-background-insets: 0;                         -fx-border-insets: 0;                         -fx-padding: 0;                         -fx-effect: none;                          -fx-cursor: hand;" styleClass="card-button" stylesheets="@../styles/styles.css" GridPane.columnIndex="1">
+                  <Button fx:id="button2Card" mnemonicParsing="false" prefHeight="57.0" prefWidth="94.0" styleClass="card-button" GridPane.columnIndex="1">
                      <graphic>
                         <ImageView fx:id="image2Card" fitHeight="102.0" fitWidth="107.0" pickOnBounds="true" preserveRatio="true">
                            <image>
@@ -125,7 +125,7 @@
                         </ImageView>
                      </graphic>
                   </Button>
-                  <Button fx:id="button4Card" mnemonicParsing="false" prefHeight="57.0" prefWidth="94.0" style="-fx-background-color: transparent;                         -fx-border-color: transparent;                         -fx-background-insets: 0;                         -fx-border-insets: 0;                         -fx-padding: 0;                         -fx-effect: none;                          -fx-cursor: hand;" styleClass="card-button" stylesheets="@../styles/styles.css" GridPane.columnIndex="3">
+                  <Button fx:id="button4Card" mnemonicParsing="false" prefHeight="57.0" prefWidth="94.0" styleClass="card-button" GridPane.columnIndex="3">
                      <graphic>
                         <ImageView fx:id="image4Card" fitHeight="102.0" fitWidth="107.0" pickOnBounds="true" preserveRatio="true">
                            <image>
@@ -199,15 +199,15 @@
                </children>
             </HBox>
             <GridPane alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="38.0" prefWidth="122.0">
-              <columnConstraints>
+               <columnConstraints>
                   <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                   <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-              </columnConstraints>
-              <rowConstraints>
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-              </rowConstraints>
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+               </columnConstraints>
+               <rowConstraints>
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+               </rowConstraints>
                <children>
                   <ImageView fitHeight="37.0" fitWidth="25.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1">
                      <image>
@@ -382,3 +382,4 @@
       </HBox>
    </children>
 </AnchorPane>
+
