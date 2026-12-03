@@ -12,13 +12,24 @@ public class Card {
         this.suit = suit;
     }
 
+
     public int getValue(){
         return nominalValue;
     }
 
+
     public String getLetterNumber(){
         return cardLetterNumber;
     }
+
+
+    public char getSuit() {
+        return suit;
+    }
+
+
+
+
 
 }
 
