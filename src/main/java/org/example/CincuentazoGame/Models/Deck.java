@@ -3,18 +3,18 @@ package org.example.CincuentazoGame.Models;
 import java.util.ArrayList;
 import java.util.Collections;
 
-public class Deck {
+public class Deck implements IGameLog {
     private ArrayList<Card> Cards;
 
 
     public Deck(){
         Cards = new ArrayList<>();
-        char suits[] = {'C','D','P','T'};
+        char suits[] = {'H','D','S','C'};
 
         for(int deck = 0; deck<1; deck++){   // Changing the deck comparator increases the number of decks.
             for(int i = 0; i < 4; i++){
 
-                Cards.add(new Card(11,"A",suits[i])); //A'
+                Cards.add(new Card(11,"A",suits[i])); //A
 
                 for(int j = 2; j <= 10; j++){
                     Cards.add(new Card(j, String.valueOf(j), suits[i]));    //All Cards
@@ -27,6 +27,7 @@ public class Deck {
             }
         }
         Shuffle();
+        logEvent("Deck created");
     };
 
 
@@ -39,7 +40,7 @@ public class Deck {
     //Gets position 0, deletes it, and returns it
     public Card dealCard() {
         if (Cards.isEmpty()) {
-            return null;
+            throw new DeckException("Cannot deal a card: the deck is empty.");
         }
         return Cards.remove(0);
     }
@@ -51,9 +52,15 @@ public class Deck {
     }
 
 
+    //To take the cards that have been played
+    public void recycleCards(ArrayList<Card> recycledCards) {
+        Cards.addAll(recycledCards);
+        Shuffle();
 
-    //To take the cards from underneath the deck
-    public void recycleCards(){
+        logEvent("Cards recycled into deck");
+    }
 
+    public void addCardsDeck(ArrayList<Card> cards) {
+        Cards.addAll(cards);
     }
 }
