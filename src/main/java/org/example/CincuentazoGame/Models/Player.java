@@ -38,10 +38,4 @@ public class Player implements IGameLog {
         return name;
     }
 
-
-    //for later, to determinate the winner
-    public boolean getResultRound(){
-        return resultRound;
-    }
-
 }
