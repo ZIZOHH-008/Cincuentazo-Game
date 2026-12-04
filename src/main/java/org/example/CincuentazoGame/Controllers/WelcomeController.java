@@ -12,23 +12,45 @@ import java.io.IOException;
 
 
 
+/**
+ * Controls the welcome screen and manages the initialization of a new game.
+ */
 public class WelcomeController implements IGameLog {
-    @FXML private Button startGameButton;
 
+    /**
+     * Button used to start the game.
+     */
+    @FXML
+    private Button startGameButton;
+
+    /**
+     * Stores the number of machine players selected by the user.
+     */
     private int selectedPlayerCount = 0;
 
+    /**
+     * Manages the game instance.
+     */
     private Game game = new Game();
+
+    /**
+     * Provides information dialogs for the welcome screen.
+     */
     private final IAlertBox alertBox = new AlertBox();
 
-
-
+    /**
+     * Initializes the welcome screen and assigns the start game action to the button.
+     */
     @FXML
     private void initialize() {
         startGameButton.setOnAction(event -> startGame());
     }
 
-
-
+    /**
+     * Validates the selected player count and starts a new game.
+     * Displays an information dialog if the selection is invalid.
+     * Handles any IOException that occurs while loading the game view.
+     */
     @FXML
     private void startGame() {
         if (selectedPlayerCount == 0) {
@@ -41,7 +63,6 @@ public class WelcomeController implements IGameLog {
         }
         createPlayers();
 
-
         if (game.getPlayers().isEmpty()) {
             alertBox.showInformationBox(
                     "Invalid game",
@@ -51,7 +72,7 @@ public class WelcomeController implements IGameLog {
             return;
         }
 
-        //marked exception
+        //checked exception
         try {
             GameView gameView = new GameView();
             gameView.startNewGame(game);
@@ -68,7 +89,9 @@ public class WelcomeController implements IGameLog {
     }
 
 
-
+    /**
+     * Creates the human player and the selected number of machine players.
+     */
     private void createPlayers() {
         game.getPlayers().clear();
 
@@ -85,15 +108,17 @@ public class WelcomeController implements IGameLog {
         logEvent("Players created");
     }
 
-
-
+    /**
+     * Displays the instructions for playing Cincuentazo.
+     */
     @FXML
     public void instructions() {
         alertBox.showInstructions();
     }
 
-
-
+    /**
+     * Selects two players and displays a confirmation message.
+     */
     @FXML
     private void select2players() {
         selectedPlayerCount = 2;
@@ -106,6 +131,9 @@ public class WelcomeController implements IGameLog {
         );
     }
 
+    /**
+     * Selects three players and displays a confirmation message.
+     */
     @FXML
     private void select3players() {
         selectedPlayerCount = 3;
@@ -118,6 +146,9 @@ public class WelcomeController implements IGameLog {
         );
     }
 
+    /**
+     * Selects four players and displays a confirmation message.
+     */
     @FXML
     private void select4players() {
         selectedPlayerCount = 4;

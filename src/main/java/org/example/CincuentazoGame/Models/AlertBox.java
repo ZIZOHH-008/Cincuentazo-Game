@@ -7,7 +7,18 @@ import java.util.Optional;
 
 
 
+/**
+ * Provides information dialogs and game instructions using JavaFX alerts.
+ */
 public class AlertBox implements IAlertBox {
+
+    /**
+     * Displays an information dialog with a title, header, and message.
+     *
+     * @param title the title of the dialog window.
+     * @param header the header text displayed in the dialog.
+     * @param message the information displayed in the dialog.
+     */
     @Override
     public void showInformationBox(String title, String header, String message) {
 
@@ -19,7 +30,9 @@ public class AlertBox implements IAlertBox {
         alert.showAndWait();
     }
 
-
+    /**
+     * Displays the instructions for playing Cincuentazo.
+     */
     @Override
     public void showInstructions() {
         showInformationBox(

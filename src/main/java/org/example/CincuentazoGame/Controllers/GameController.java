@@ -21,53 +21,94 @@ import java.util.ArrayList;
 import java.util.Random;
 
 
+/**
+ * Controls the game interface and manages the interactions between the player,
+ * the game model, and the game view.
+ */
 public class GameController {
+
+    /** Status containers for the three machine players. */
     @FXML private VBox boxBot1Status;
     @FXML private VBox boxBot2Status;
     @FXML private VBox boxBot3Status;
 
+    /** Buttons associated with the four cards in the human player's hand. */
     @FXML private Button button1Card;
     @FXML private Button button2Card;
     @FXML private Button button3Card;
     @FXML private Button button4Card;
+
+    /** Button used to draw a card from the deck. */
     @FXML private Button buttonDeck;
 
+    /** Image views displaying the cards of the machine players. */
     @FXML private ImageView cardBot1;
     @FXML private ImageView cardBot2;
     @FXML private ImageView cardBot3;
 
+    /** Image views displaying the cards in the human player's hand and the last card played. */
     @FXML private ImageView image1Card;
     @FXML private ImageView image2Card;
     @FXML private ImageView image3Card;
     @FXML private ImageView image4Card;
     @FXML private ImageView imageLastCard;
 
+    /** Button used to exit the game. */
     @FXML private Button exitButton;
+
+    /** Button used to display the game instructions. */
     @FXML private Button helpButtom;
 
+    /** Displays the current sum of the cards on the table. */
     @FXML private Label labelSum;
+
+    /** Displays the current player's turn. */
     @FXML private Label labelTurn;
 
+    /** Displays the number of cards remaining in the deck. */
     @FXML private TextField numberCardsDeck;
+
+    /** Displays information about the selected card. */
     @FXML private TextField selectedCardField;
 
+    /** Button used to play the selected card. */
     @FXML private Button playCardButton;
 
-
+    /** Game model managed by this controller. */
     private Game game;
+
+    /** Card currently selected by the human player. */
     private Card selectedCard;
+
+    /** Random number generator used for random game operations. */
     private Random random = new Random();
+
+    /** Indicates whether the current player has already played a card. */
     private boolean cardPlayed = false;
+
+    /** View associated with this controller. */
     private GameView gameView;
+
+    /** Provides information dialogs for the game interface. */
     private final AlertBox alertBox = new AlertBox();
 
+    /** Thread responsible for managing machine player turns. */
     private BotTurnThread botTurnThread;
+
+    /** Thread responsible for managing the game timer. */
     private GameTimerThread timerThread;
+
+    /** Transition used to delay the game-ending process. */
     private PauseTransition finishGameDelay;
+
+    /** Indicates whether the game is currently being exited. */
     private boolean exiting;
 
 
 
+    /**
+     * Initializes the game interface by assigning actions to the buttons.
+     */
     @FXML
     private void initialize() {
         button1Card.setOnAction(event -> selectCard(0));
@@ -80,6 +121,13 @@ public class GameController {
         exitButton.setOnAction(event -> exitGame());
     }
 
+    /**
+     * Sets up a new game and initializes its interface.
+     * Deals the initial cards, updates the displayed game information,
+     * and starts the timer and the first turn.
+     *
+     * @param game game instance to be managed by the controller.
+     */
     public void setGame(Game game) {
         game.setGameFinished(false);
         this.game = game;
@@ -95,6 +143,11 @@ public class GameController {
         startNextTurn();
     }
 
+    /**
+     * Associates this controller with its corresponding game view.
+     *
+     * @param gameView game view controlled by this controller.
+     */
     //Connect Controller to the view to avoid creating another window
     public void setGameView(GameView gameView) {
         this.gameView = gameView;
@@ -102,6 +155,14 @@ public class GameController {
 
 
 
+    /**
+     * Selects a card from the human player's hand.
+     * Checks whether the card can be played without exceeding 50.
+     * If valid, stores the selected card, calculates its value,
+     * and highlights the corresponding button.
+     *
+     * @param cardIndex index of the card to select in the player's hand.
+     */
     private void selectCard(int cardIndex) {
         if (game == null || cardPlayed) {
             return;
@@ -142,21 +203,40 @@ public class GameController {
         highlightSelectedCard(cardIndex);
     }
 
+    /**
+     * Returns the buttons associated with the human player's cards.
+     *
+     * @return array containing the four card buttons.
+     */
     private Button[] getCardButtons() {
         return new Button[] {button1Card, button2Card, button3Card, button4Card};
     }
 
+    /**
+     * Highlights the button corresponding to the selected card.
+     * Clears any previous selection highlight before applying the new one.
+     *
+     * @param cardIndex index of the selected card.
+     */
     private void highlightSelectedCard(int cardIndex) {
         clearSelectedHighlight();
         getCardButtons()[cardIndex].getStyleClass().add("selected-card");
     }
 
+    /**
+     * Removes the selection highlight from all card buttons.
+     */
     private void clearSelectedHighlight() {
         for (Button button : getCardButtons()) {
             button.getStyleClass().remove("selected-card");
         }
     }
 
+    /**
+     * Plays the currently selected card.
+     * Determines the appropriate value for an Ace, attempts to play the card,
+     * and updates the game interface if the play is successful.
+     */
     private void playSelectedCard() {
         if (game == null || selectedCard == null || cardPlayed) {
             return;
@@ -184,10 +264,13 @@ public class GameController {
         gameView.updateGameView(game);
     }
 
-
-
+    /**
+     * Starts the next player's turn.
+     * Checks whether the round is active, eliminates players who have no playable
+     * cards, updates the interface, and starts the bot's turn when necessary.
+     */
     private void startNextTurn() {
-        //Avoid a continuing when the game has finished
+        // Avoid continuing when the game has finished
         if (game == null || exiting || game.isGameFinished()) {
             return;
         }
@@ -237,6 +320,11 @@ public class GameController {
         startBotTurn();
     }
 
+    /**
+     * Draws a card for the human player after a successful play.
+     * Updates the deck counter and game interface, advances the turn,
+     * and starts the next player's turn.
+     */
     private void takeCard() {
         if (game == null || !cardPlayed) {
             return;
@@ -262,8 +350,11 @@ public class GameController {
         startNextTurn();
     }
 
-
-
+    /**
+     * Schedules the current bot's turn after a random delay.
+     * Checks whether the game is still active and ensures that
+     * the current player is a bot before starting its turn thread.
+     */
     private void startBotTurn() {
         //Avoid a continuing when the game has finished
         if (exiting || game.isGameFinished()) {
@@ -285,6 +376,13 @@ public class GameController {
         botTurnThread.start();
     }
 
+    /**
+     * Selects and plays a random playable card for the current bot.
+     * Updates the game interface and initiates the process of drawing
+     * a replacement card after a successful play.
+     *
+     * @param botIndex index used to identify the bot in the game interface.
+     */
     private void playBotCard(int botIndex) {
         //Avoid a continuing when the game has finished
         if (exiting || game.isGameFinished()) {
@@ -320,6 +418,13 @@ public class GameController {
         takeBotCard(botIndex);
     }
 
+    /**
+     * Schedules the current bot to draw a replacement card after a random delay.
+     * Updates the deck counter and bot visibility, advances the turn,
+     * and starts the next player's turn.
+     *
+     * @param botIndex index used to identify the bot in the game interface.
+     */
     private void takeBotCard(int botIndex) {
         //Avoid a continuing when the game has finished
         if (exiting || game.isGameFinished()) {
@@ -352,11 +457,21 @@ public class GameController {
         botTurnThread.start();
     }
 
+    /**
+     * Generates a random delay between 2000 and 4000 milliseconds.
+     *
+     * @return random delay in milliseconds.
+     */
     private int getRandomDelay() {
         return 2000 + random.nextInt(2001);
     }
 
 
+
+    /**
+     * Starts the game timer after stopping any previously running timer.
+     * Updates the displayed timer through the game view.
+     */
     //Second thread: counts the seconds of the game
     private void startTimer() {
         stopTimer();
@@ -364,6 +479,9 @@ public class GameController {
         timerThread.start();
     }
 
+    /**
+     * Stops the game timer and clears its reference.
+     */
     private void stopTimer() {
         if (timerThread != null) {
             timerThread.cancel();
@@ -372,6 +490,11 @@ public class GameController {
     }
 
 
+
+    /**
+     * Stops the game timer, cancels the bot turn thread,
+     * and stops the delay before displaying the final screen.
+     */
     //Cancels the threads and the final-screen delay
     public void stopBotTurn() {
         stopTimer();
@@ -388,6 +511,11 @@ public class GameController {
     }
 
 
+    /**
+     * Ends the game and prepares the final screen.
+     * Stops the game processes, determines the winner, and schedules
+     * the final screen to appear after a three-second delay.
+     */
     private void finishGame() {
         //prevent from ending the game more than once
         if (game.isGameFinished() || exiting) {
@@ -415,7 +543,7 @@ public class GameController {
                 return;
             }
 
-            //marked exception
+            //checked exception
             try {
                 FinalView finalView = new FinalView(winnerName, humanWon);
 
@@ -430,7 +558,10 @@ public class GameController {
         finishGameDelay.play();
     }
 
-
+    /**
+     * Exits the game and stops its running processes.
+     * Prevents repeated exit operations and closes the game view.
+     */
     public void exitGame() {
         if (exiting) {
             return;
@@ -441,30 +572,65 @@ public class GameController {
         gameView.exitGame();
     }
 
-
+    /**
+     * Displays the game instructions.
+     */
     public void instructions() {
         alertBox.showInstructions();
     }
 
 
 
-
-
+    /**
+     * Returns the image view displaying the last card played.
+     *
+     * @return image view of the last card played.
+     */
     //Getters of the elements (avoid another constructor in GameView)
     public ImageView getImageLastCard() {
         return imageLastCard;
     }
+
+    /**
+     * Returns the image views associated with the human player's cards.
+     *
+     * @return array containing the four human card image views.
+     */
     public ImageView[] getCardImages() {
         return new ImageView[] {image1Card, image2Card, image3Card, image4Card};
     }
+
+    /**
+     * Returns the label displaying the current table sum.
+     *
+     * @return label showing the table sum.
+     */
     public Label getLabelSum() {
         return labelSum;
     }
+
+    /**
+     * Returns the label displaying the current player's turn.
+     *
+     * @return label showing the current turn.
+     */
     public Label getLabelTurn() {
         return labelTurn;
     }
+
+    /**
+     * Returns the containers displaying the bot player statuses.
+     *
+     * @return array containing the three bot status containers.
+     */
     public Node[] getBotStatusBoxes() {
         return new Node[] {boxBot1Status, boxBot2Status, boxBot3Status};}
+
+    /**
+     * Returns the image views displaying the bot players' cards.
+     *
+     * @return array containing the three bot card image views.
+     */
     public ImageView[] getBotCards() {
         return new ImageView[] {cardBot1, cardBot2, cardBot3};
     }

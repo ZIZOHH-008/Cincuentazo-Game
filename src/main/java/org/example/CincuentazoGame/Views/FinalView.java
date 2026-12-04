@@ -9,8 +9,18 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
+/**
+ * Represents the final game window, displaying the winner and the game result.
+ */
 public class FinalView extends Stage {
 
+    /**
+     * Creates and initializes the final game window.
+     *
+     * @param winnerName the name of the player who won the game.
+     * @param humanWon indicates whether the human player won.
+     * @throws IOException if the FXML file cannot be loaded.
+     */
     public FinalView(String winnerName, boolean humanWon) throws IOException {
         FXMLLoader loader = new FXMLLoader(
                 getClass().getResource(

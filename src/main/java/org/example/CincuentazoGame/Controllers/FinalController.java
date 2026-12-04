@@ -1,6 +1,5 @@
 package org.example.CincuentazoGame.Controllers;
 
-import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
@@ -8,12 +7,29 @@ import org.example.CincuentazoGame.Views.WelcomeView;
 
 import java.io.IOException;
 
+/**
+ * Controls the final game screen, displaying the winner and handling the exit action.
+ */
 public class FinalController {
-    @FXML private Label titleLabel;
-    @FXML private Label detailLabel;
 
+    /**
+     * Displays the game result title.
+     */
+    @FXML
+    private Label titleLabel;
 
+    /**
+     * Displays additional details about the game result.
+     */
+    @FXML
+    private Label detailLabel;
 
+    /**
+     * Updates the final screen with the winner's information.
+     *
+     * @param winnerName the name of the player who won the game.
+     * @param humanWon indicates whether the human player won.
+     */
     public void setResult(String winnerName, boolean humanWon) {
         if (humanWon) {
             titleLabel.setText("YOU WIN!");
@@ -24,10 +40,13 @@ public class FinalController {
         }
     }
 
-
+    /**
+     * Closes the final game window and opens the welcome screen.
+     * Handles any IOException that occurs while loading the welcome screen.
+     */
     @FXML
     private void exitGame() {
-        //marked exception
+        //checked exception
         try {
             new WelcomeView().start(new Stage());
 
